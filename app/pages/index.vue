@@ -18,11 +18,12 @@
           <div v-for="time in timeSlots" :key="time" class="date-line flex flex-row">
             <p class="border-r-2 pr-2 w-15 py-2 text-right">{{ time }}</p>
             <div class="sports-listed border-y border-dotted flex-1 p-2 align-left flex flex-wrap">
-              <Sports_icon
-                v-for="sport in getSportsForTimeSlot(time)"
+              <NuxtLink v-for="sport in getSportsForTimeSlot(time)" :key="sport" :to="{path:'/games_list', query: { sport: sport}}" >
+              <Sports_icon   
                 :key="sport"
                 :sport="sport"
               />
+              </NuxtLink>
             </div>
           </div>
         </div>

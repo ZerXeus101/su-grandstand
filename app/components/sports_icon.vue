@@ -6,7 +6,6 @@
 
 <script setup lang="ts">
     import { computed } from 'vue'
-import Football from './sportscards/football.vue';
 
     interface SportID {
         sport?: string;
@@ -17,7 +16,7 @@ import Football from './sportscards/football.vue';
     });
 
     const iconMap: Record<string, string> = {
-        badminton: 'i-material-symbols:badminton',
+        badminton: SportsIcons[Sport.badminton],
         basketball: 'i-material-symbols:sports-basketball',
         chess: 'i-material-symbols:chess-knight',
         frisbee: 'i-material-symbols:orbit-outline-rounded',
