@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import url('https://cdn.jsdelivr.net');
+
 
 @theme static {
+  --font-jetbrains-mono: "Jetbrains Mono", monospace;
   --font-sans: 'Public Sans', sans-serif;
 
   --color-green-50: #EFFDF5;
@@ -17,9 +20,8 @@
   --color-green-950: #052E16;
 
   --color-card-default: #4A4A4A;
+  --color-card-cancelled: #B91C1C;
   --color-card-finished: #15803D;
   --color-card-ongoing: #EAB308;
   --color-card-soon: #1E40AF;
-  --color-card-cancelled: #B91C1C;
-  
 }
