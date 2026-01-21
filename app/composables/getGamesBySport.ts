@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "../../database.types.ts";
 
 /**
  * Queries games under a specified sport and scheduled on a specified date
