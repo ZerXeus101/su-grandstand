@@ -19,7 +19,6 @@
         variant: 'subtle'
       }]"
     />
-
     <UPageSection
       id="features"
       title="Everything you need to build modern Nuxt apps"
