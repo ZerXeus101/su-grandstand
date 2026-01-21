@@ -19,6 +19,20 @@
   --color-green-900: #0A5331;
   --color-green-950: #052E16;
 
+  --color-white-50: #FFFFFF;
+  --color-white-100: #FFFFFF;
+  --color-white-200: #FFFFFF;
+  --color-white-300: #FFFFFF;
+  --color-white-400: #FFFFFF;
+  --color-white-500: #FFFFFF;
+  --color-white-600: #FFFFFF;
+  --color-white-700: #FFFFFF;
+  --color-white-800: #FFFFFF;
+  --color-white-900: #FFFFFF;
+  --color-white-950: #FFFFFF;
+
+  
+
   --color-card-default: #4A4A4A;
   --color-card-cancelled: #B91C1C;
   --color-card-finished: #15803D;

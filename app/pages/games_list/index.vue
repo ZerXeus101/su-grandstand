@@ -1,5 +1,6 @@
 <template>
     <div class="bg-[#F7EDE3] h-screen font-mono flex flex-col">
+        <Sidebar ref="sidebarRef" />
         <Header />
         <div class="text-black overflow-y-auto flex-1">
             {{ currentSport }}
@@ -9,10 +10,19 @@
 </template>
 
 <script setup lang="ts">
+    import { ref } from 'vue'
     import badminton from '~/components/sportscards/badminton.vue';
     // import basketball from '~/components/sportscards/basketball.vue';
     // import chess from '~/components/sportscards/chess.vue';
     // import football from '~/components/sportscards/football.vue';
+
+    const sidebarRef = ref()
+
+    const toggleSidebar = () => {
+        sidebarRef.value?.toggle()
+    }
+
+    provide('toggleSidebar', toggleSidebar)
 
     const componentMap: Record<string, any>  = {
         badminton,
