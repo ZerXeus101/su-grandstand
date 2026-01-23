@@ -19,7 +19,8 @@
     "@iconify-json/lucide": "^1.2.82",
     "@iconify-json/simple-icons": "^1.2.63",
     "@nuxt/ui": "^4.3.0",
-    "nuxt": "^4.2.2"
+    "nuxt": "^4.2.2",
+    "valibot": "^1.2.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
