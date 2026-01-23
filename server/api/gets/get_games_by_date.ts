@@ -1,0 +1,16 @@
+import { serverSupabaseClient } from '#supabase/server';
+import { Database, Tables } from '~~/database.types';
+import { PostgrestError } from '@supabase/supabase-js'
+
+export default defineEventHandler(async (event) => {
+  const supabase = await serverSupabaseClient<Database>(event);
+  const body: { date: number } = await readBody(event);
+  const response: { 
+    data: Tables<'GAME'>[] | null, 
+    error: PostgrestError | null
+  } = await supabase.rpc('get_games_by_date', {
+    selected_date: body.date
+  })
+  if (response.error) throw response.error;
+  return response.data; 
+})
