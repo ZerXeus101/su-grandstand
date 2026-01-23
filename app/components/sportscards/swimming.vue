@@ -1,9 +1,8 @@
 <template>
-     <base_template
+    <base_template
       :game_data=game_data
       unique_content
     >
-
       <template #middle-content> 
         <div class="grid grid-flow-col grid-rows-4 w-full gap-1">
 
@@ -18,7 +17,6 @@
             </div>
           </div>
 
-          
         </div>
       </template>
       
@@ -35,8 +33,6 @@ interface Props {
   game_data: GameData<RankPair>,
 }
 const props = defineProps<Props>()
-
-
 
 </script>
 
