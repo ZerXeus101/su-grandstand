@@ -1,10 +1,11 @@
+@import url('https://cdn.jsdelivr.net');
 @import "tailwindcss";
 @import "@nuxt/ui";
-@import url('https://cdn.jsdelivr.net');
-
 
 @theme static {
   --font-jetbrains-mono: "Jetbrains Mono", monospace;
+  --font-google-sans-flex: "Google Sans Flex";
+  
   --font-sans: 'Public Sans', sans-serif;
 
   --color-green-50: #EFFDF5;

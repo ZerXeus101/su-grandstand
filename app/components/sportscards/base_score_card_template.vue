@@ -1,60 +1,63 @@
 <template>
     <UCard 
+
+      variant="solid",
       :style="{
-        '--card-state-color': `var(--color-card-${game_status})`
+        '--card-state-color': `var(${GameStatusColor[game_data.game_status ?? GameStatus.Default]})`
       }"
       :ui="{
-        header: 'bg-[var(--card-state-color)]',
-        body: 'p-0'
+        root: 'rounded-xl flex flex-col',
+        header: 'bg-[var(--card-state-color)] py-2 md:text-2xl',
+        body: 'bg-yellow-50 text-black p-1 md:p-4 flex-1'
       }"
-      class="m-4"
+      class="my-4 ring-2 ring-(--card-state-color) md:flex-1 md:min-w-lg swaspect-2/1"
     >
         <template #header>
             <div class="flex justify-between items-center text-white">
                 <span class="flex items-center">
-                    <UIcon :name=SportsIcons[Sport.default] />
-                    <span class="h1"> {{ SportsNames[game_data.sport ?? Sport.default] }} </span>
+                    <UIcon :name=SportsIcons[game_data.sport??Sport.default] />
+                    <span class="mx-2"> {{ SportsNames[game_data.sport ?? Sport.default] }} </span>
                 </span>
-                <span class="h2"> {{ GameStatus[game_data.game_status ?? "default"]?.toUpperCase() }} </span>
+                <span class="h2"> {{ GameStatusText[game_data.game_status ?? GameStatus.Default] }} </span>
             </div>
         </template>
 
-        <div id="content" class="flex justify-between">
-            <div class="bg-red-300 flex flex-1 flex-col items-center" v-if="!unique_content">
+        <div id="content" class="flex h-full justify-between overflow-hidden">
+            <div class="flex flex-1 flex-col justify-center items-center h-auto" v-if="!unique_content">
                 <div 
-                  class="aspect-square w-9/16 bg-contain bg-no-repeat bg-amber-500"
-                  :style="{backgroundImage: `url(${TeamLogo[props.game_data.team_left ?? Team.default]})`}"
+                  class="aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
+                  :style="{backgroundImage: `url(${TeamLogo[props.game_data.team_left ?? Team.Default]})`}"
                 />
-                <div class="text-2xl font-bold">{{ game_data.team_left ?? Team.default}}</div>
+                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_left ?? Team.Default] }}</div>
             </div>
-            <div class="bg-yellow-300 flex w-1/4 flex-col items-center" :class="unique_content ? 'grow' : 'w-1/4'" >
+
+            <div class="flex w-1/4 h-auto flex-col items-center" :class="[{ ['justify-center']: !game_data.set_scores}, { ['grow']: unique_content}]" >
                 <slot name="middle-content" />
                 
-                <div class="flex justify-center font-bold text-4xl" v-if="!unique_content">
+                <div class="flex justify-center items-center font-bold text-5xl " v-if="!unique_content">
                   <slot name="left-score" />-<slot name="right-score" />
                 </div>
-
-                
-                <div class="w-full" v-if=props.game_data.set_scores>
+                <div class="flex flex-col w-full flex-1" v-if=props.game_data.set_scores>
                   <USeparator
                     :ui="{
                       border: 'border-black'
                     }"
                     class="w-full px-2"
+                    v-if="!unique_content"
                   />
-                  
-                  <div class="flex flex-col items-center font-bold text-2xl" v-if="!unique_content">
+                  <div class="flex flex-col items-center overflow-y-auto" v-if="!unique_content">
                     <slot name="set-scores"/>
+                    <span>- - -</span>
                   </div>
                 </div>
             </div>
 
-            <div class="bg-blue-300 flex flex-1 flex-col items-center" v-if="!unique_content">
+            <div class="flex flex-1 flex-col justify-center items-center" v-if="!unique_content">
                 <div 
-                  class="aspect-square w-9/16 bg-contain bg-no-repeat bg-amber-500"
-                  :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.default]})`}"
+                  class="aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
+                  :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.Default]})`}"
                 />
-                <div class="text-2xl font-bold">{{ game_data.team_right ?? Team.default }}</div>
+                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_right ?? Team.Default] }}</div>
             </div>
         </div>
     </UCard>
@@ -66,15 +69,9 @@ interface Props {
     game_data: GameData,
     unique_content?: boolean
 }
+
 const props = defineProps<Props>()
 
-let game_status = ref('default')
-let sport = ref(Sport.default)
-
-onMounted(() => {
-    game_status.value = props.game_data.game_status ?? 'default';
-    sport.value = props.game_data.sport ?? Sport.default;
-})
 </script>
 
 <style scoped>

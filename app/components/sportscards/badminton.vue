@@ -1,13 +1,10 @@
 <template>
     <base_template
-      class="font-jetbrains-mono"
-      sport="badminton"
-      game_status="default"
       :game_data=game_data
     >
 
-      <template #left-score> {{ game_data.left_score }} </template>
-      <template #right-score> {{ game_data.right_score }} </template>
+      <template #left-score> {{ game_data.left_score ?? '?' }} </template>
+      <template #right-score> {{ game_data.right_score ?? '?' }} </template>
 
       <template #set-scores>
         <div v-for="score in props.game_data.set_scores">{{ score[0] }}-{{ score[1] }}</div>

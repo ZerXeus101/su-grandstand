@@ -1,40 +1,58 @@
-export type SetScore = [number, number]
+export type ScorePair = [number, number]
+export type RankPair = [Team, number]
 
-export const GameStatus: Record<string, string> = {
-    "default": 'loading...',
-    "cancelled": 'cancelled',
-    "finished": 'finished',
-    "ongoing": 'ongoing',
-    "soon": 'soon',   
+export const enum GameStatus {
+  Default,
+  Cancelled,
+  Finished,
+  Ongoing,
+  Soon,   
 }
 
-export interface GameData {
-    sport?: Sport,
-    game_status?: string,
-    team_left?: Team,
-    team_right?: Team,
-    left_score?: number,
-    right_score?: number,
-    set_scores?: Array<SetScore>,
+export const GameStatusText: Record<GameStatus, string> = {
+  [GameStatus.Default]: 'LOADING...',
+  [GameStatus.Cancelled]: 'CANCELLED',
+  [GameStatus.Finished]: 'FINISHED',
+  [GameStatus.Ongoing]: 'ONGOING',
+  [GameStatus.Soon]: 'SOON',   
+}
+
+export const GameStatusColor: Record<GameStatus, string> = {
+  [GameStatus.Default]: '--color-card-default',
+  [GameStatus.Cancelled]: '--color-card-cancelled',
+  [GameStatus.Finished]: '--color-card-finished',
+  [GameStatus.Ongoing]: '--color-card-ongoing',
+  [GameStatus.Soon]: '--color-card-soon',   
+}
+
+export interface GameData<PairType = ScorePair> {
+  sport?: Sport,
+  game_status?: GameStatus,
+  team_left?: Team,
+  team_right?: Team,
+  left_score?: number,
+  right_score?: number,
+  set_scores?: Array<PairType>,
+  start_date?: string,
 }
 
 export enum Sport {
-  default,
-  badminton,
-  basketball,
-  chess,
-  e_games,
-  football,
-  larong_pinoy,
-  lawn_tennis,
-  pickleball,
-  softball,
-  spikeball,
-  swimming,
-  table_tennis,
-  track_and_field,
-  ultimate_frisbee,
-  volleyball,
+  default = "default",
+  badminton = "badminton",
+  basketball = "basketball",
+  chess = "chess",
+  e_games = "e_games",
+  football = "football",
+  larong_pinoy = "larong_pinoy",
+  lawn_tennis = "lawn_tennis",
+  pickleball = "pickleball",
+  softball = "softball",
+  spikeball = "spikeball",
+  swimming = "swimming",
+  table_tennis = "table_tennis",
+  track_and_field = "track_and_field",
+  ultimate_frisbee = "ultimate_frisbee",
+  volleyball = "volleyball",
 }
 
 export const SportsIcons: Record<Sport, string> = {
