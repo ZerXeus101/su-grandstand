@@ -62,7 +62,7 @@ let games = ref<GameData[]>([
   {
     set_scores: [[Team.MSCM,1], [Team.NRSG,1], [1,1], [1,1], [1,1], [1,1], [1,1]],
     sport: Sport.swimming,
-    game_status: GameStatus.Default
+    game_status: GameStatus.DEFAULT
   },
   {
     team_left: Team.MSCM,
@@ -71,7 +71,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.badminton,
-    game_status: GameStatus.Default
+    game_status: GameStatus.DEFAULT
   },
   {
     team_left: Team.COA,
@@ -80,7 +80,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.basketball,
-    game_status: GameStatus.Cancelled
+    game_status: GameStatus.CANCELLED
   },
   {
     team_left: Team.SHS,
@@ -88,7 +88,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     sport: Sport.chess,
-    game_status: GameStatus.Soon
+    game_status: GameStatus.SOON
   },
   {
     team_left: Team.COE,
@@ -97,7 +97,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1], [1,1], [1,1]],
     sport: Sport.football,
-    game_status: GameStatus.Ongoing
+    game_status: GameStatus.ONGOING
   },
   {
     team_left: Team.CCS,
@@ -106,7 +106,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,2], [3,4], [5,6], [7,8], [7,6], [5,4], [3,2], [3,2], [55,44], [33,22], [33,22],],
     sport: Sport.softball,
-    game_status: GameStatus.Finished
+    game_status: GameStatus.FINISHED
   },
   {
     team_left: Team.IRS,
@@ -115,7 +115,7 @@ let games = ref<GameData[]>([
     right_score: 23, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.basketball,
-    game_status: GameStatus.Finished
+    game_status: GameStatus.FINISHED
   },
   {
     team_left: Team.CED,
@@ -124,7 +124,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.ultimate_frisbee,
-    game_status: GameStatus.Soon
+    game_status: GameStatus.SOON
   },
   {
     team_left: Team.ICLS,
@@ -133,16 +133,16 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.spikeball,
-    game_status: GameStatus.Soon
+    game_status: GameStatus.SOON
   },
   {
     team_left: Team.COPVA,
-    team_right: Team.Default,
+    team_right: Team.DEFAULT,
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.volleyball,
-    game_status: GameStatus.Default
+    game_status: GameStatus.DEFAULT
   },
   {
     team_left: Team.CCS,
@@ -151,7 +151,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.football,
-    game_status: GameStatus.Default
+    game_status: GameStatus.DEFAULT
   },
   {
     team_left: Team.NRSG,
@@ -160,7 +160,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.pickleball,
-    game_status: GameStatus.Ongoing
+    game_status: GameStatus.ONGOING
   },
   {
     team_left: Team.COA,
@@ -169,7 +169,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.larong_pinoy,
-    game_status: GameStatus.Cancelled
+    game_status: GameStatus.CANCELLED
   },
   {
     team_left: Team.SPAG,
@@ -178,16 +178,16 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.swimming,
-    game_status: GameStatus.Cancelled
+    game_status: GameStatus.CANCELLED
   },
   {
-    team_left: Team.Default,
-    team_right: Team.Default,
+    team_left: Team.DEFAULT,
+    team_right: Team.DEFAULT,
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.table_tennis,
-    game_status: GameStatus.Ongoing
+    game_status: GameStatus.ONGOING
   },
   {
     team_left: Team.COA,
@@ -196,7 +196,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.track_and_field,
-    game_status: GameStatus.Finished
+    game_status: GameStatus.FINISHED
   },
   {
     team_left: Team.COE,
@@ -205,7 +205,7 @@ let games = ref<GameData[]>([
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
     sport: Sport.spikeball,
-    game_status: GameStatus.Soon
+    game_status: GameStatus.SOON
   },
   
   // {

@@ -11,11 +11,11 @@
           
             <div
               class="aspect-square bg-contain bg-no-repeat"
-              :style="{backgroundImage: `url(${TeamLogo[game_data.team_left ?? Team.Default]})`}"
+              :style="{backgroundImage: `url(${TeamLogo[game_data.team_left ?? Team.DEFAULT]})`}"
             />
             <div
               class="aspect-square bg-contain bg-no-repeat"
-              :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.Default]})`}"
+              :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.DEFAULT]})`}"
             />
           </div>
           <div class="flex flex-1">

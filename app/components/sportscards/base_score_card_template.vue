@@ -3,7 +3,7 @@
 
       variant="solid",
       :style="{
-        '--card-state-color': `var(${GameStatusColor[game_data.game_status ?? GameStatus.Default]})`
+        '--card-state-color': `var(${GameStatusColor[game_data.game_status ?? GameStatus.DEFAULT]})`
       }"
       :ui="{
         root: 'rounded-xl flex flex-col',
@@ -18,7 +18,7 @@
                     <UIcon :name=SportsIcons[game_data.sport??Sport.default] />
                     <span class="mx-2"> {{ SportsNames[game_data.sport ?? Sport.default] }} </span>
                 </span>
-                <span class="h2"> {{ GameStatusText[game_data.game_status ?? GameStatus.Default] }} </span>
+                <span class="h2"> {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }} </span>
             </div>
         </template>
 
@@ -26,9 +26,9 @@
             <div class="flex flex-1 flex-col justify-center items-center h-auto" v-if="!unique_content">
                 <div 
                   class="aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
-                  :style="{backgroundImage: `url(${TeamLogo[props.game_data.team_left ?? Team.Default]})`}"
+                  :style="{backgroundImage: `url(${TeamLogo[props.game_data.team_left ?? Team.DEFAULT]})`}"
                 />
-                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_left ?? Team.Default] }}</div>
+                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_left ?? Team.DEFAULT] }}</div>
             </div>
 
             <div class="flex w-1/4 h-auto flex-col items-center" :class="[{ ['justify-center']: !game_data.set_scores}, { ['grow']: unique_content}]" >
@@ -55,9 +55,9 @@
             <div class="flex flex-1 flex-col justify-center items-center" v-if="!unique_content">
                 <div 
                   class="aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
-                  :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.Default]})`}"
+                  :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.DEFAULT]})`}"
                 />
-                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_right ?? Team.Default] }}</div>
+                <div class="text-lg font-bold text-center md:text-2xl">{{ TeamNames[game_data.team_right ?? Team.DEFAULT] }}</div>
             </div>
         </div>
     </UCard>

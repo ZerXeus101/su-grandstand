@@ -1,5 +1,5 @@
 export const enum Team {
-    Default,
+    DEFAULT,
     COA,
     CAS,
     CBA,
@@ -20,7 +20,7 @@ export const enum Team {
 }
 
 export const TeamNames: Record<Team, String> = {
-    [Team.Default]: "loading...",
+    [Team.DEFAULT]: "loading...",
     [Team.COA]: "Aggies Bulls",
     [Team.CAS]: "CAS Phoenixes",
     [Team.CBA]: "CBA Bees",
@@ -41,7 +41,7 @@ export const TeamNames: Record<Team, String> = {
 }
 
 export const TeamLogo: Record<Team, String> = {
-    [Team.Default]: "/images/loading.svg",
+    [Team.DEFAULT]: "/images/loading.svg",
     [Team.COA]: "https://www.nicepng.com/png/detail/182-1822521_bull-logo-free-bull-logo-sports-png-disney.png",
     [Team.CAS]: "https://thumbs.dreamstime.com/b/illustration-phoenix-head-logo-mascot-design-265251278.jpg",
     [Team.CBA]: "https://media.istockphoto.com/id/1209908045/vector/bee-mascot.jpg?s=612x612&w=0&k=20&c=Lj_zUSd1JylgVY9wpkivJbtZ3yKsPPmlVtpslnGwfMc=",

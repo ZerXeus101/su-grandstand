@@ -11,10 +11,10 @@
             <div class="flex justify-center items-center p-1 text-4ch"> {{ RankName[index-1] }} </div>
             <div
               class="h-full aspect-square bg-contain bg-no-repeat bg-center"
-              :style="{backgroundImage: `url(${TeamLogo[game_data.set_scores?.[0]?.[0] ?? Team.Default]})`}"
+              :style="{backgroundImage: `url(${TeamLogo[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT]})`}"
             />
             <div class="flex items-center pl-2 text-sm md:text-base">
-              {{ TeamNames[game_data.set_scores?.[0]?.[0] ?? Team.Default] }}
+              {{ TeamNames[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT] }}
             </div>
           </div>
 
