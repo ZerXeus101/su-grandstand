@@ -4,11 +4,15 @@
  * @param {number} game_id
  * @param {string} status
  * @param {number} editor_id
- * @returns {void}
+ * @returns {number} game_id
  */
 export default async function (game_id: number, status: string, editor_id: number) {
   try {
-    await useFetch('/api/puts/edit_game_status', {
+    const request: {
+      data: {
+        value: number
+      }
+    } = await useFetch('/api/puts/edit_game_status', {
       method: 'post',
       body: {
         game_id,
@@ -16,7 +20,9 @@ export default async function (game_id: number, status: string, editor_id: numbe
         editor_id
       }
     })
+    return request.data.value
   } catch (error) {
     console.error(error)
+    return error
   }
 }

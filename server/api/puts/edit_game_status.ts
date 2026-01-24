@@ -23,4 +23,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Failed to edit game status',
     })
   }
+  return body.game_id
 })

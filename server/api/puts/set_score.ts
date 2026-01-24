@@ -25,4 +25,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Failed to update set score',
     })
   }
+  return body.set_id
 })

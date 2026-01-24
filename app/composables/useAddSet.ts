@@ -1,3 +1,5 @@
+import type { Tables } from '~~/database.types'
+
 /**
  * Adds a set under a specified game id
  *
@@ -9,7 +11,11 @@
  */
 export default async function (game_id: number, set_number: number, participants: string[], scores: number[]) {
   try {
-    await useFetch('/api/posts/add_set', {
+    const request: {
+      data: {
+        value: Tables<'GAME_SET'>[] | null
+      }
+    } = await useFetch('/api/posts/add_set', {
       method: 'post',
       body: {
         game_id,
@@ -18,6 +24,7 @@ export default async function (game_id: number, set_number: number, participants
         scores
       }
     })
+    return request.data.value
   } catch (error) {
     console.error(error)
   }

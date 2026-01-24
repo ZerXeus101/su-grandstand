@@ -13,7 +13,7 @@ export default async function (game_id: number) {
         value: Database['public'
         ]['Functions'
         ]['get_sets'
-        ]['Returns'][]
+        ]['Returns'][] | null
       }
     } = await useFetch('/api/gets/get_sets', {
       method: 'post',

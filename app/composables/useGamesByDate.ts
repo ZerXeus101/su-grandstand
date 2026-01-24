@@ -10,7 +10,7 @@ export default async function (date: number) {
   try {
     const request: {
       data: {
-        value: Tables<'GAME'>[]
+        value: Tables<'GAME'>[] | null
       }
     } = await useFetch('/api/gets/get_games_by_date', {
       method: 'post',

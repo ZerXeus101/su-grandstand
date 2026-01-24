@@ -22,7 +22,7 @@ export default async function (sport: string, date: number) {
         value: Database['public'
         ]['Functions'
         ]['get_games_by_sport'
-        ]['Returns'][]
+        ]['Returns'][] | null
       }
     } = await useFetch('/api/gets/get_games_by_sport', {
       method: 'post',

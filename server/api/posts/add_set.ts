@@ -1,5 +1,5 @@
 import { serverSupabaseClient } from '#supabase/server'
-import type { Database } from '~~/database.types'
+import type { Database, Tables } from '~~/database.types'
 import type { PostgrestError } from '@supabase/supabase-js'
 
 export default defineEventHandler(async (event) => {
@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
     scores: number[]
   } = await readBody(event);
   const response: {
-    data: undefined | null,
+    data: Tables<'GAME_SET'>[] | null,
     error: PostgrestError | null
   } = await supabase.rpc('add_set', {
     within_game_id: body.game_id,
@@ -25,4 +25,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Failed to add set',
     })
   }
+  return response.data
 })

@@ -19,4 +19,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Failed to delete set',
     })
   }
+  return body.set_id
 })
