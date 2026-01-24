@@ -1,26 +1,26 @@
-import type { Tables } from "~~/database.types";
+import type { Tables } from '~~/database.types'
 
 /**
  * Queries games scheduled on the requested date
- * 
+ *
  * @param {number} date
  * @returns {GAME[] | error}
  */
 export default async function (date: number) {
   try {
-    const request: { 
-      data: { 
-        value: Tables<'GAME'>[] 
+    const request: {
+      data: {
+        value: Tables<'GAME'>[]
       }
     } = await useFetch('/api/gets/get_games_by_date', {
       method: 'post',
       body: {
         date
       }
-    });
-    return request.data.value;
-  } catch(error) {
-    console.error(error);
-    return error;
+    })
+    return request.data.value
+  } catch (error) {
+    console.error(error)
+    return error
   }
 }

@@ -1,8 +1,3 @@
-<script setup lang="ts">
-
-  const data = await useGamesByDate(11);
-</script>
-
 <template>
   <div>
     <UPageHero
@@ -24,7 +19,6 @@
         variant: 'subtle'
       }]"
     />
-    <h3>{{ data }}</h3>
     <UPageSection
       id="features"
       title="Everything you need to build modern Nuxt apps"
