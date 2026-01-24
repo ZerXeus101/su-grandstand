@@ -11,6 +11,11 @@ export default defineEventHandler(async (event) => {
   } = await supabase.rpc('get_games_by_date', {
     selected_date: body.date
   })
-  if (response.error) throw response.error
-  return response.data
+  if (response.error) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Failed to retrieve games',
+    })
+  }
+  return response.data; 
 })

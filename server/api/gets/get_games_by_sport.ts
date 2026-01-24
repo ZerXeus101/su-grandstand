@@ -1,6 +1,6 @@
-import { serverSupabaseClient } from '#supabase/server'
-import type { Database } from '~~/database.types'
-import type { PostgrestError } from '@supabase/supabase-js'
+import { serverSupabaseClient } from '#supabase/server';
+import type { Database } from '~~/database.types';
+import { PostgrestError } from '@supabase/supabase-js'
 
 export default defineEventHandler(async (event) => {
   const supabase = await serverSupabaseClient<Database>(event)
@@ -18,6 +18,11 @@ export default defineEventHandler(async (event) => {
     selected_sport: body.sport,
     day: body.date
   })
-  if (response.error) throw response.error
-  return response.data
+  if (response.error) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Failed to retrieve games',
+    })
+  }
+  return response.data;
 })
