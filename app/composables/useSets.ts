@@ -1,4 +1,4 @@
-import type { Database } from '~~/database.types'
+import type { Database } from '~/types/database.types'
 
 /**
  * Queries sets under a game specified by the game's id

@@ -1,4 +1,4 @@
-import type { Tables } from '~~/database.types'
+import type { Tables } from '~/types/database.types'
 
 /**
  * Queries games scheduled on the requested date

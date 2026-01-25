@@ -1,4 +1,4 @@
-import type { Tables } from '~~/database.types'
+import type { Tables } from '~/types/database.types'
 
 /**
  * Adds a set under a specified game id

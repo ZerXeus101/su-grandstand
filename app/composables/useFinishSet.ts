@@ -1,4 +1,4 @@
-import type { Tables } from "~~/database.types";
+import type { Tables } from "~/types/database.types";
 
 export default async function (set_id: number) {
   try {

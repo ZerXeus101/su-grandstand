@@ -1,4 +1,4 @@
-import type { Tables } from "~~/database.types";
+import type { Tables } from "~/types/database.types";
 
 export default async function (name: string, sport: string, start_date: string | undefined, winning_sets_needed: number) {
   try {

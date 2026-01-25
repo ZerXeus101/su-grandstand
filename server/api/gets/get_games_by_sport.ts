@@ -1,5 +1,5 @@
 import { serverSupabaseClient } from '#supabase/server';
-import type { Database } from '~~/database.types';
+import type { Database } from '~~/app/types/database.types';
 import type { PostgrestError } from '@supabase/supabase-js'
 
 export default defineEventHandler(async (event) => {
