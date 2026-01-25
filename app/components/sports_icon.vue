@@ -16,7 +16,7 @@
     });
 
     const iconMap: Record<string, string> = {
-        badminton: SportsIcons[Sport.badminton],
+        badminton: SportsIcons[Sport.BADMINTON],
         basketball: 'i-material-symbols:sports-basketball',
         chess: 'i-material-symbols:chess-knight',
         frisbee: 'i-material-symbols:orbit-outline-rounded',

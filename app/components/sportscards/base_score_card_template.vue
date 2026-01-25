@@ -15,8 +15,8 @@
         <template #header>
             <div class="flex justify-between items-center text-white">
                 <span class="flex items-center">
-                    <UIcon :name=SportsIcons[game_data.sport??Sport.default] />
-                    <span class="mx-2"> {{ SportsNames[game_data.sport ?? Sport.default] }} </span>
+                    <UIcon :name=SportsIcons[game_data.sport??Sport.DEFAULT] />
+                    <span class="mx-2"> {{ SportsNames[game_data.sport ?? Sport.DEFAULT] }} </span>
                 </span>
                 <span class="h2"> {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }} </span>
             </div>
