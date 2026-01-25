@@ -1,4 +1,4 @@
-export const enum Team {
+export enum Team {
     DEFAULT,
     COA,
     CAS,

@@ -6,17 +6,13 @@
  */
 export default async function (set_id: number) {
   try {
-    const request: {
-      data: {
-        value: number
-      }
-    } = await useFetch('/api/drops/delete_set', {
+    const response = await $fetch<number>('/api/drops/delete_set', {
       method: 'post',
       body: {
         set_id
       }
     })
-    return request.data.value
+    return response
   } catch (error) {
     console.error(error)
     return error

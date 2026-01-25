@@ -8,11 +8,7 @@
  */
 export default async function (game_id: number, status: string, editor_id: number) {
   try {
-    const request: {
-      data: {
-        value: number
-      }
-    } = await useFetch('/api/puts/edit_game_status', {
+    const response = await $fetch<number>('/api/puts/edit_game_status', {
       method: 'post',
       body: {
         game_id,
@@ -20,7 +16,7 @@ export default async function (game_id: number, status: string, editor_id: numbe
         editor_id
       }
     })
-    return request.data.value
+    return response
   } catch (error) {
     console.error(error)
     return error

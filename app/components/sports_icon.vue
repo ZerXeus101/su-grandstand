@@ -6,6 +6,7 @@
 
 <script setup lang="ts">
     import { computed } from 'vue'
+    import { Sport, SportsIcons } from '~/utils/games'
 
     interface SportID {
         sport?: string;
@@ -15,56 +16,54 @@
         sport: 'none'
     });
 
+    console.log(sport_id.sport);
+
     const iconMap: Record<string, string> = {
-        badminton: SportsIcons[Sport.badminton],
-        basketball: 'i-material-symbols:sports-basketball',
-        chess: 'i-material-symbols:chess-knight',
-        frisbee: 'i-material-symbols:orbit-outline-rounded',
-        football: 'i-material-symbols:sports-soccer',
-        larong_pinoy: 'i-material-symbols:sports',
-        lawn_tennis: 'i-material-symbols:fitbit-raquetball',
-        pickleball: 'i-material-symbols:pickleball',
-        softball: 'i-material-symbols:sports-baseball',
-        spikeball: 'i-material-symbols:sports-handball-rounded',
-        swimming: 'i-material-symbols:pool',
-        table_tennis: 'i-material-symbols:sports-tennis',
-        track: 'i-material-symbols:sprint-rounded',
-        volleyball: 'i-material-symbols:sports-volleyball',
+        BADMINTON: SportsIcons[Sport.BADMINTON],
+        BASKETBALL: 'i-material-symbols:sports-basketball',
+        CHESS: 'i-material-symbols:chess-knight',
+        FRISBEE: 'i-material-symbols:orbit-outline-rounded',
+        FOOTBALL: 'i-material-symbols:sports-soccer',
+        LARONG_PINOY: 'i-material-symbols:sports',
+        LAWN_TENNIS: 'i-material-symbols:fitbit-raquetball',
+        PICKLEBALL: 'i-material-symbols:pickleball',
+        SOFTBALL: 'i-material-symbols:sports-baseball',
+        SPIKEBALL: 'i-material-symbols:sports-handball-rounded',
+        SWIMMING: 'i-material-symbols:pool',
+        TABLE_TENNIS: 'i-material-symbols:sports-tennis',
+        TRACK: 'i-material-symbols:sprint-rounded',
+        VOLLEYBALL: 'i-material-symbols:sports-volleyball',
         //e-games
-        cod: 'simple-icons:counterstrike',
-        dota: 'simple-icons:dota2',
-        ml: 'simple-icons:leagueoflegends',
-        valorant: 'simple-icons:valorant',
+        COD: 'simple-icons:counterstrike',
+        DOTA: 'simple-icons:dota2',
+        ML: 'simple-icons:leagueoflegends',
+        VALORANT: 'simple-icons:valorant',
         none: 'i-material-symbols:question-mark'
     };
 
     const colorMap: Record<string, string> = {
-        badminton: '#3E7B7D',
-        basketball: '#C9663E',
-        chess: '#333333',
-        football: '#435B3B',
-        frisbee: '#5B859E',
-        larong_pinoy: '#B33939',
-        lawn_tennis: '#889E48',
-        pickleball: '#FF00A0',
-        softball: '#B3CF19',
-        spikeball: '#7E638E',
-        swimming: '#4682B4',
-        table_tennis: '#C9522E',
-        track: '#D98800',
-        volleyball: '#D4AF37',
+        BADMINTON: '#3E7B7D',
+        BASKETBALL: '#C9663E',
+        CHESS: '#333333',
+        FOOTBALL: '#435B3B',
+        FRISBEE: '#5B859E',
+        LARONG_PINOY: '#B33939',
+        LAWN_TENNIS: '#889E48',
+        PICKLEBALL: '#FF00A0',
+        SOFTBALL: '#B3CF19',
+        SPIKEBALL: '#7E638E',
+        SWIMMING: '#4682B4',
+        TABLE_TENNIS: '#C9522E',
+        TRACK: '#D98800',
+        VOLLEYBALL: '#D4AF37',
         //e-games
-        cod: '#4A5700',
-        dota: '#BF2E1A',
-        ml: '#000B82',
-        valorant: '#6D5EAC',
+        COD: '#4A5700',
+        DOTA: '#BF2E1A',
+        ML: '#000B82',
+        VALORANT: '#6D5EAC',
         none: '#808080'
     };
 
     const iconName = computed(() => (iconMap[sport_id.sport] || iconMap['none']) as string);
     const sportColor = computed(() => (colorMap[sport_id.sport] || colorMap['none']) as string);
 </script>
-
-<style scoped>
-
-</style>

@@ -9,11 +9,7 @@
  */
 export default async function (set_id: number, scorer: string, new_score: number, editor_id: number) {
   try {
-    const request: {
-      data: {
-        value: number
-      }
-    } = await useFetch('/api/puts/set_score', {
+    const response = await $fetch<number>('/api/puts/set_score', {
       method: 'post',
       body: {
         set_id,
@@ -22,7 +18,7 @@ export default async function (set_id: number, scorer: string, new_score: number
         editor_id
       }
     })
-    return request.data.value
+    return response
   } catch (error) {
     console.error(error)
     return error

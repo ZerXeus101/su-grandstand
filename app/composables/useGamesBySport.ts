@@ -17,23 +17,16 @@ import type { Database } from '~/types/database.types'
  */
 export default async function (sport: string, date: number) {
   try {
-    const request: {
-      data: {
-        value: Database['public'
-        ]['Functions'
-        ]['get_games_by_sport'
-        ]['Returns'][] | null
-      }
-    } = await useFetch('/api/gets/get_games_by_sport', {
+    const response = await $fetch<Database['public']['Functions']['get_games_by_sport']['Returns'] | null>('/api/gets/get_games_by_sport', {
       method: 'post',
       body: {
         sport,
         date
       }
     })
-    return request.data.value
+    return response
   } catch (error) {
     console.error(error)
-    return error
+    return null
   }
 }

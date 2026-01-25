@@ -8,20 +8,13 @@ import type { Database } from '~/types/database.types'
  */
 export default async function (game_id: number) {
   try {
-    const request: {
-      data: {
-        value: Database['public'
-        ]['Functions'
-        ]['get_sets'
-        ]['Returns'][] | null
-      }
-    } = await useFetch('/api/gets/get_sets', {
+    const response = await $fetch<Database['public']['Functions']['get_sets']['Returns'][] | null>('/api/gets/get_sets', {
       method: 'post',
       body: {
         game_id
       }
     })
-    return request.data.value
+    return response
   } catch (error) {
     console.error(error)
     return error

@@ -20,7 +20,7 @@ interface Props {
     game_data: GameData,
 }
 const props = defineProps<Props>()
-
+console.log(props.game_data)
 </script>
 
 <style scoped>
