@@ -1,0 +1,225 @@
+<template>
+  <div class="bg-[#F7EDE3] h-screen font-jetbrains-mono flex flex-col">
+    <Header />
+      <div class="p-4 overflow-y-scroll md:flex md:flex-wrap md:gap-4 md:items-start">
+        <!-- <div class="h-[25vh]"/> -->
+        <component v-for="game in games" :is=SportComponent[game.sport??Sport.default] :game_data="game" />
+        <!-- <Badminton :game_data=games[0]! /> -->
+        <!-- <base_template :game_data=games[4]! unique_content>
+          <template #left-team>
+            this should not show up
+          </template>
+          <template #middle-content>
+            this should show up
+          </template>
+        
+        </base_template> -->
+        <!-- <div class="h-[250vh]">
+          &nbsp
+        </div> -->
+      </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import Header from '~/components/header.vue'
+import Badminton from '~/components/sportscards/badminton.vue';
+import Basketball from '~/components/sportscards/basketball.vue';
+import Chess from '~/components/sportscards/chess.vue';
+import Football from '~/components/sportscards/football.vue';
+import Frisbee from '~/components/sportscards/frisbee.vue';
+import LarongPinoy from '~/components/sportscards/larong_pinoy.vue';
+import LawnTennis from '~/components/sportscards/lawn_tennis.vue';
+import Pickleball from '~/components/sportscards/pickleball.vue';
+import Softball from '~/components/sportscards/softball.vue';
+import Spikeball from '~/components/sportscards/spikeball.vue';
+import Swimming from '~/components/sportscards/swimming.vue';
+import TableTennis from '~/components/sportscards/table_tennis.vue';
+import TrackAndField from '~/components/sportscards/track_and_field.vue';
+import Volleyball from '~/components/sportscards/volleyball.vue';
+import Default from '~/components/sportscards/base_score_card_template.vue';
+
+const SportComponent: Record<Sport, Component> = {
+  [Sport.default]: Default,
+  [Sport.badminton]: Badminton,
+  [Sport.basketball]: Basketball,
+  [Sport.chess]: Chess,
+  [Sport.e_games]: Default,
+  [Sport.football]: Football,
+  [Sport.larong_pinoy]: LarongPinoy,
+  [Sport.lawn_tennis]: LawnTennis,
+  [Sport.pickleball]: Pickleball,
+  [Sport.softball]: Softball,
+  [Sport.spikeball]: Spikeball,
+  [Sport.swimming]: Swimming,
+  [Sport.table_tennis]: TableTennis,
+  [Sport.track_and_field]: TrackAndField,
+  [Sport.ultimate_frisbee]: Frisbee,
+  [Sport.volleyball]: Volleyball,
+}
+
+let games = ref<GameData[]>([
+  {
+    set_scores: [[Team.MSCM,1], [Team.NRSG,1], [1,1], [1,1], [1,1], [1,1], [1,1]],
+    sport: Sport.swimming,
+    game_status: GameStatus.DEFAULT
+  },
+  {
+    team_left: Team.MSCM,
+    team_right: Team.NRSG,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.badminton,
+    game_status: GameStatus.DEFAULT
+  },
+  {
+    team_left: Team.COA,
+    team_right: Team.CED,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.basketball,
+    game_status: GameStatus.CANCELLED
+  },
+  {
+    team_left: Team.SHS,
+    team_right: Team.LAW,
+    left_score: 0,
+    right_score: 0, 
+    sport: Sport.chess,
+    game_status: GameStatus.SOON
+  },
+  {
+    team_left: Team.COE,
+    team_right: Team.CBA,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1], [1,1], [1,1]],
+    sport: Sport.football,
+    game_status: GameStatus.ONGOING
+  },
+  {
+    team_left: Team.CCS,
+    team_right: Team.CCS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,2], [3,4], [5,6], [7,8], [7,6], [5,4], [3,2], [3,2], [55,44], [33,22], [33,22],],
+    sport: Sport.softball,
+    game_status: GameStatus.FINISHED
+  },
+  {
+    team_left: Team.IRS,
+    team_right: Team.MED,
+    left_score: 12,
+    right_score: 23, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.basketball,
+    game_status: GameStatus.FINISHED
+  },
+  {
+    team_left: Team.CED,
+    team_right: Team.DVNTY,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.ultimate_frisbee,
+    game_status: GameStatus.SOON
+  },
+  {
+    team_left: Team.ICLS,
+    team_right: Team.IEMS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.spikeball,
+    game_status: GameStatus.SOON
+  },
+  {
+    team_left: Team.COPVA,
+    team_right: Team.DEFAULT,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.volleyball,
+    game_status: GameStatus.DEFAULT
+  },
+  {
+    team_left: Team.CCS,
+    team_right: Team.CED,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.football,
+    game_status: GameStatus.DEFAULT
+  },
+  {
+    team_left: Team.NRSG,
+    team_right: Team.MSCM,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.pickleball,
+    game_status: GameStatus.ONGOING
+  },
+  {
+    team_left: Team.COA,
+    team_right: Team.COE,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.larong_pinoy,
+    game_status: GameStatus.CANCELLED
+  },
+  {
+    team_left: Team.SPAG,
+    team_right: Team.IEMS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.swimming,
+    game_status: GameStatus.CANCELLED
+  },
+  {
+    team_left: Team.DEFAULT,
+    team_right: Team.DEFAULT,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.table_tennis,
+    game_status: GameStatus.ONGOING
+  },
+  {
+    team_left: Team.COA,
+    team_right: Team.ICLS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.track_and_field,
+    game_status: GameStatus.FINISHED
+  },
+  {
+    team_left: Team.COE,
+    team_right: Team.LAW,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.spikeball,
+    game_status: GameStatus.SOON
+  },
+  
+  // {
+  //   team_left: Team.MSCM,
+  //   team_right: Team.NRSG,
+  //   left_score: 0,
+  //   right_score: 0, 
+  //   set_scores: [[1,1], [1,1], [1,1]],
+  //   sport: Sport.basketball,
+  // },
+  
+]);
+</script>
+
+<style lang="scss" scoped>
+
+</style>

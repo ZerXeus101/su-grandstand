@@ -20,7 +20,8 @@
     "@iconify-json/simple-icons": "^1.2.63",
     "@nuxt/ui": "^4.3.0",
     "@nuxtjs/supabase": "2.0.3",
-    "nuxt": "^4.2.2"
+    "nuxt": "^4.2.2",
+    "valibot": "^1.2.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
