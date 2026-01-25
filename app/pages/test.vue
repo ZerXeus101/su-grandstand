@@ -3,7 +3,7 @@
     <Header />
       <div class="p-4 overflow-y-scroll md:flex md:flex-wrap md:gap-4 md:items-start">
         <!-- <div class="h-[25vh]"/> -->
-        <component v-for="game in games" :is=SportComponent[game.sport??Sport.default] :game_data="game" />
+        <component v-for="game in games" :is=SportComponent[game.sport??Sport.DEFAULT] :game_data="game" />
         <!-- <Badminton :game_data=games[0]! /> -->
         <!-- <base_template :game_data=games[4]! unique_content>
           <template #left-team>
@@ -40,28 +40,28 @@ import Volleyball from '~/components/sportscards/volleyball.vue';
 import Default from '~/components/sportscards/base_score_card_template.vue';
 
 const SportComponent: Record<Sport, Component> = {
-  [Sport.default]: Default,
-  [Sport.badminton]: Badminton,
-  [Sport.basketball]: Basketball,
-  [Sport.chess]: Chess,
-  [Sport.e_games]: Default,
-  [Sport.football]: Football,
-  [Sport.larong_pinoy]: LarongPinoy,
-  [Sport.lawn_tennis]: LawnTennis,
-  [Sport.pickleball]: Pickleball,
-  [Sport.softball]: Softball,
-  [Sport.spikeball]: Spikeball,
-  [Sport.swimming]: Swimming,
-  [Sport.table_tennis]: TableTennis,
-  [Sport.track_and_field]: TrackAndField,
-  [Sport.ultimate_frisbee]: Frisbee,
-  [Sport.volleyball]: Volleyball,
+  [Sport.DEFAULT]: Default,
+  [Sport.BADMINTON]: Badminton,
+  [Sport.BASKETBALL]: Basketball,
+  [Sport.CHESS]: Chess,
+  [Sport.E_GAMES]: Default,
+  [Sport.FOOTBALL]: Football,
+  [Sport.LARONG_PINOY]: LarongPinoy,
+  [Sport.LAWN_TENNIS]: LawnTennis,
+  [Sport.PICKLEBALL]: Pickleball,
+  [Sport.SOFTBALL]: Softball,
+  [Sport.SPIKEBALL]: Spikeball,
+  [Sport.SWIMMING]: Swimming,
+  [Sport.TABLE_TENNIS]: TableTennis,
+  [Sport.TRACK_AND_FIELD]: TrackAndField,
+  [Sport.ULTIMATE_FRISBEE]: Frisbee,
+  [Sport.VOLLEYBALL]: Volleyball,
 }
 
 let games = ref<GameData[]>([
   {
     set_scores: [[Team.MSCM,1], [Team.NRSG,1], [1,1], [1,1], [1,1], [1,1], [1,1]],
-    sport: Sport.swimming,
+    sport: Sport.SWIMMING,
     game_status: GameStatus.DEFAULT
   },
   {
@@ -70,7 +70,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.badminton,
+    sport: Sport.BADMINTON,
     game_status: GameStatus.DEFAULT
   },
   {
@@ -79,7 +79,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.basketball,
+    sport: Sport.BASKETBALL,
     game_status: GameStatus.CANCELLED
   },
   {
@@ -87,7 +87,7 @@ let games = ref<GameData[]>([
     team_right: Team.LAW,
     left_score: 0,
     right_score: 0, 
-    sport: Sport.chess,
+    sport: Sport.CHESS,
     game_status: GameStatus.SOON
   },
   {
@@ -96,7 +96,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1], [1,1], [1,1]],
-    sport: Sport.football,
+    sport: Sport.FOOTBALL,
     game_status: GameStatus.ONGOING
   },
   {
@@ -105,7 +105,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,2], [3,4], [5,6], [7,8], [7,6], [5,4], [3,2], [3,2], [55,44], [33,22], [33,22],],
-    sport: Sport.softball,
+    sport: Sport.SOFTBALL,
     game_status: GameStatus.FINISHED
   },
   {
@@ -114,7 +114,7 @@ let games = ref<GameData[]>([
     left_score: 12,
     right_score: 23, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.basketball,
+    sport: Sport.BASKETBALL,
     game_status: GameStatus.FINISHED
   },
   {
@@ -123,7 +123,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.ultimate_frisbee,
+    sport: Sport.ULTIMATE_FRISBEE,
     game_status: GameStatus.SOON
   },
   {
@@ -132,7 +132,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.spikeball,
+    sport: Sport.SPIKEBALL,
     game_status: GameStatus.SOON
   },
   {
@@ -141,7 +141,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.volleyball,
+    sport: Sport.VOLLEYBALL,
     game_status: GameStatus.DEFAULT
   },
   {
@@ -150,7 +150,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.football,
+    sport: Sport.FOOTBALL,
     game_status: GameStatus.DEFAULT
   },
   {
@@ -159,7 +159,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.pickleball,
+    sport: Sport.PICKLEBALL,
     game_status: GameStatus.ONGOING
   },
   {
@@ -168,7 +168,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.larong_pinoy,
+    sport: Sport.LARONG_PINOY,
     game_status: GameStatus.CANCELLED
   },
   {
@@ -177,7 +177,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.swimming,
+    sport: Sport.SWIMMING,
     game_status: GameStatus.CANCELLED
   },
   {
@@ -186,7 +186,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.table_tennis,
+    sport: Sport.TABLE_TENNIS,
     game_status: GameStatus.ONGOING
   },
   {
@@ -195,7 +195,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.track_and_field,
+    sport: Sport.TRACK_AND_FIELD,
     game_status: GameStatus.FINISHED
   },
   {
@@ -204,7 +204,7 @@ let games = ref<GameData[]>([
     left_score: 0,
     right_score: 0, 
     set_scores: [[1,1], [1,1], [1,1]],
-    sport: Sport.spikeball,
+    sport: Sport.SPIKEBALL,
     game_status: GameStatus.SOON
   },
   
@@ -214,7 +214,7 @@ let games = ref<GameData[]>([
   //   left_score: 0,
   //   right_score: 0, 
   //   set_scores: [[1,1], [1,1], [1,1]],
-  //   sport: Sport.basketball,
+  //   sport: Sport.BASKETBALL,
   // },
   
 ]);
