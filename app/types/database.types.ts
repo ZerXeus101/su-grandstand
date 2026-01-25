@@ -287,7 +287,7 @@ export type Database = {
         }
       }
       get_games_by_sport: {
-        Args: { day: number; selected_sport: string }
+        Args: { day: number; hour: number; selected_sport: string }
         Returns: {
           id: number
           name: string

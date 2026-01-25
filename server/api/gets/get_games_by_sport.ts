@@ -7,6 +7,7 @@ export default defineEventHandler(async (event) => {
   const body: {
     sport: string
     date: number
+    hour: number
   } = await readBody(event)
   const response: {
     data: Database['public'
@@ -16,7 +17,8 @@ export default defineEventHandler(async (event) => {
     error: PostgrestError | null
   } = await supabase.rpc('get_games_by_sport', {
     selected_sport: body.sport,
-    day: body.date
+    day: body.date,
+    hour: body.hour
   })
   if (response.error) {
     throw createError({

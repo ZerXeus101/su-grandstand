@@ -104,6 +104,7 @@
     })
 
     // Fetch games
+    //TODO: pass an hour parameter for it to work
     const { data: games, pending } = await useAsyncData(
         `games-${sportName.value}-${date.value}`,
         () => useGamesBySport(sportName.value, date.value as number)
