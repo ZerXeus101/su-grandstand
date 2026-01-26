@@ -87,8 +87,8 @@ export const SportsNames: Record<Sport, string> = {
   [Sport.SOFTBALL]: "SOFTBALL",
   [Sport.SPIKEBALL]: "SPIKEBALL",
   [Sport.SWIMMING]: "SWIMMING",
-  [Sport.TABLE_TENNIS]: "Table Tennis",
-  [Sport.TRACK_AND_FIELD]: "Track and Field",
-  [Sport.ULTIMATE_FRISBEE]: "Ultimate Frisbee",
+  [Sport.TABLE_TENNIS]: "TABLE TENNIS",
+  [Sport.TRACK_AND_FIELD]: "TRACK AND FIELD",
+  [Sport.ULTIMATE_FRISBEE]: "ULTIMATE FRISBEE",
   [Sport.VOLLEYBALL]: "VOLLEYBALL",
 }
