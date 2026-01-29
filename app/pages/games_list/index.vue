@@ -1,9 +1,9 @@
 <template>
-    <div class="bg-[#F7EDE3] h-screen font-mono flex flex-col">
+    <div class="bg-[#F7EDE3] h-screen font-jetbrains-mono flex flex-col">
         <Sidebar ref="sidebarRef" />
         <Header />
-        <div class="text-black overflow-y-auto flex-1 p-4">
-            <h1 class="text-3xl font-bold mb-4 capitalize text-center">{{ sportName?.replace(/_/g, ' ') }} Games</h1>
+        <div class="p-4 overflow-y-scroll text-black md:flex md:flex-wrap md:gap-4 md:items-start">
+            <h1 class="text-3xl font-bold mb-4 capitalize text-center">{{ SportName[sportType] }} Games</h1>
             
             <div v-if="pending" class="flex justify-center mt-10">
                 <p>Loading games...</p>
@@ -13,168 +13,153 @@
                 <p>No games found for this date.</p>
             </div>
 
-            <div v-else class="flex flex-col items-center">
-                <component 
-                    v-for="game in games" 
-                    :key="game.id"
-                    :is="currentComponent" 
-                    :game_data="game" 
-                />
-            </div>
+            <component
+                v-else
+                v-for="game in formattedGames" 
+                :key="game.id"
+                :is="SportComponent[sportType]" 
+                :game_data="game" 
+            />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-    import { ref, computed } from 'vue'
-    import { useRoute } from 'vue-router'
+import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
+
+// Import all sport components
+import Badminton from '~/components/sportscards/badminton.vue';
+import Basketball from '~/components/sportscards/basketball.vue';
+import Chess from '~/components/sportscards/chess.vue';
+import Football from '~/components/sportscards/football.vue';
+import Frisbee from '~/components/sportscards/frisbee.vue';
+import LarongPinoy from '~/components/sportscards/larong_pinoy.vue';
+import LawnTennis from '~/components/sportscards/lawn_tennis.vue';
+import Pickleball from '~/components/sportscards/pickleball.vue';
+import Softball from '~/components/sportscards/softball.vue';
+import Spikeball from '~/components/sportscards/spikeball.vue';
+import Swimming from '~/components/sportscards/swimming.vue';
+import TableTennis from '~/components/sportscards/table_tennis.vue';
+import TrackAndField from '~/components/sportscards/track_and_field.vue';
+import Volleyball from '~/components/sportscards/volleyball.vue';
+import Default from '~/components/sportscards/base_score_card_template.vue';
+import { resolveSportType } from '~/utils/games';
+import type { Tables } from '~/types/database.types'
+
+const SportComponent: Record<Sport, Component> = {
+  [Sport.DEFAULT]: Default,
+  [Sport.BADMINTON]: Badminton,
+  [Sport.BASKETBALL]: Basketball,
+  [Sport.CHESS]: Chess,
+  [Sport.E_GAMES]: Default,
+  [Sport.FOOTBALL]: Football,
+  [Sport.LARONG_PINOY]: LarongPinoy,
+  [Sport.LAWN_TENNIS]: LawnTennis,
+  [Sport.PICKLEBALL]: Pickleball,
+  [Sport.SOFTBALL]: Softball,
+  [Sport.SPIKEBALL]: Spikeball,
+  [Sport.SWIMMING]: Swimming,
+  [Sport.TABLE_TENNIS]: TableTennis,
+  [Sport.TRACK_AND_FIELD]: TrackAndField,
+  [Sport.ULTIMATE_FRISBEE]: Frisbee,
+  [Sport.VOLLEYBALL]: Volleyball,
+}
+
+const sidebarRef = ref()
+const toggleSidebar = () => {
+    sidebarRef.value?.toggle()
+}
+provide('toggleSidebar', toggleSidebar)
+
+const route = useRoute()
+const sportType = computed(() => {
+    const sportParam = route.query.sport as string
+    const sportType = resolveSportType(sportParam) ?? Sport.DEFAULT
+    return sportType
+})
+
+const date = computed(() => {
+    const dateParam = route.query.date as string
+    return dateParam ? parseInt(dateParam) + 16 : NaN
+})
+
+const hour = computed(() => {
+    const hourParam = route.query.hour as string
+    return hourParam ? parseInt(hourParam) : NaN
+})
+
+
+// Fetch games
+//TODO: pass an hour parameter for it to work
+const { data: games, pending } = await useAsyncData(
+    `games-${SportName[sportType.value]}-${date.value}`,
+    () => useGamesBySport(SportName[sportType.value].toUpperCase(), date.value as number, hour.value as number)
+)
+const formattedGames = computed(() => {
+    const gamesList = games.value as any[] | null
+    if (!gamesList) return []
     
-    // Import all sport components
-    import badminton from '~/components/sportscards/badminton.vue';
-    import basketball from '~/components/sportscards/basketball.vue';
-    import chess from '~/components/sportscards/chess.vue';
-    import football from '~/components/sportscards/football.vue';
-    import frisbee from '~/components/sportscards/frisbee.vue';
-    import larong_pinoy from '~/components/sportscards/larong_pinoy.vue';
-    import lawn_tennis from '~/components/sportscards/lawn_tennis.vue';
-    import pickleball from '~/components/sportscards/pickleball.vue';
-    import softball from '~/components/sportscards/softball.vue';
-    import spikeball from '~/components/sportscards/spikeball.vue';
-    import swimming from '~/components/sportscards/swimming.vue';
-    import table_tennis from '~/components/sportscards/table_tennis.vue';
-    import track_and_field from '~/components/sportscards/track_and_field.vue';
-    import volleyball from '~/components/sportscards/volleyball.vue';
-    import cod from '~/components/sportscards/e_games/cod.vue';
-    import dota from '~/components/sportscards/e_games/dota.vue';
-    import ml from '~/components/sportscards/e_games/ml.vue';
-    import valorant from '~/components/sportscards/e_games/valorant.vue';
-
-    import { Team, TeamNames } from '~/utils/teams';
-    import { GameStatus, Sport } from '~/utils/games';
-
-    const sidebarRef = ref()
-    const toggleSidebar = () => {
-        sidebarRef.value?.toggle()
-    }
-    provide('toggleSidebar', toggleSidebar)
-
-    const route = useRoute()
-    const sportName = computed(() => {
-        const sportParam = route.query.sport as string
-        return sportParam
-    })
-
-    const sportNameForComponent = computed(() => {
-        const sportParam = route.query.sport as string
-        return sportParam.toLowerCase()
-    })
-
-    const date = computed(() => {
-        const dateParam = route.query.date as string
-        return dateParam ? parseInt(dateParam) + 16 : NaN
-    })
-
-    console.log(`sport: ${sportName.value}, date: ${date.value}`)
-
-    const componentMap: Record<string, any>  = {
-        badminton,
-        basketball,
-        chess,
-        football,
-        frisbee,
-        ultimate_frisbee: frisbee,
-        larong_pinoy,
-        lawn_tennis,
-        pickleball,
-        softball,
-        spikeball,
-        swimming,
-        table_tennis,
-        track: track_and_field,
-        track_and_field,
-        volleyball,
-        cod,
-        dota,
-        ml,
-        valorant
-    }
-
-    const currentComponent = computed(() => {
-        return componentMap[sportNameForComponent.value] || null
-    })
-
-    // Fetch games
-    //TODO: pass an hour parameter for it to work
-    const { data: games, pending } = await useAsyncData(
-        `games-${sportName.value}-${date.value}`,
-        () => useGamesBySport(sportName.value, date.value as number)
-    )
-
-    // const formattedGames = computed(() => {
-    //     const gamesList = games.value as any[] | null
-    //     if (!gamesList) return []
-    //     console.log(gamesList)
+    return gamesList.map((game) => {
         
-    //     return gamesList.map((game: any) => {
-    //         const sets = game.sets || []
-    //         // Sort sets by set_number just in case
-    //         sets.sort((a: any, b: any) => a.set_number - b.set_number)
+        const sets = game.sets || []
+        // Sort sets by set_number just in case
+        sets.sort((a: any, b: any) => a.set_number - b.set_number)
 
-    //         const participants = sets.length > 0 ? sets[0].set_participants : []
-    //         const teamLeftName = participants[0] || 'TBD'
-    //         const teamRightName = participants[1] || 'TBD'
+        const participants = sets.length > 0 ? sets[0].set_participants : []
+        const teamLeftName = participants[0] || 'TBD'
+        const teamRightName = participants[1] || 'TBD'
 
-    //         // Calculate overall score (sets won)
-    //         let leftWins = 0
-    //         let rightWins = 0
-    //         const setScores: [number, number][] = []
+        // Calculate overall score (sets won)
+        let leftWins = 0
+        let rightWins = 0
+        const setScores: [number, number][] = []
 
-    //         sets.forEach((set: any) => {
-    //             const s = set.scores || [0, 0]
-    //             setScores.push([s[0], s[1]])
-    //             if (set.is_completed) {
-    //                 if (s[0] > s[1]) leftWins++
-    //                 else if (s[1] > s[0]) rightWins++
-    //             }
-    //         })
-
-    //         return {
-    //             id: game.id,
-    //             sport: game.sport as Sport, // Assuming DB sport matches Sport enum or close enough
-    //             game_status: getStatus(game.status),
-    //             team_left: getTeam(teamLeftName),
-    //             team_right: getTeam(teamRightName),
-    //             left_score: leftWins,
-    //             right_score: rightWins,
-    //             set_scores: setScores,
-    //             start_date: game.start_date
-    //         }
-    //     })
-    // })
-
-    const getTeam = (name: string): Team => {
-        // Check if name is a key in Team (e.g. "COA")
-        if (name in Team && typeof Team[name as keyof typeof Team] === 'number') {
-            return Team[name as keyof typeof Team]
+        sets.forEach((set: any) => {
+            const s = set.scores || [0, 0]
+            setScores.push([s[0], s[1]])
+            if (set.is_completed) {
+                if (s[0] > s[1]) leftWins++
+                else if (s[1] > s[0]) rightWins++
+            }
+        })
+        return {
+            id: game.id,
+            sport: SportName[sportType.value].toUpperCase() as Sport, // Assuming DB sport matches Sport enum or close enough
+            game_status: getStatus(game.status),
+            team_left: getTeam(teamLeftName),
+            team_right: getTeam(teamRightName),
+            left_score: leftWins,
+            right_score: rightWins,
+            set_scores: setScores,
+            start_date: game.start_date
         }
-        
-        // Check if name matches a value in TeamNames (e.g. "Aggies Bulls")
-        const entry = Object.entries(TeamNames).find(([k, v]) => v === name)
-        if (entry) {
-            return Number(entry[0]) as Team
-        }
+    })
+})
 
-        return Team.DEFAULT
+const getTeam = (name: string): Team => {
+    // Check if name is a key in Team (e.g. "COA")
+    if (name in Team && typeof Team[name as keyof typeof Team] === 'number') {
+        return Team[name as keyof typeof Team]
+    }
+    
+    // Check if name matches a value in TeamNames (e.g. "Aggies Bulls")
+    const entry = Object.entries(TeamNames).find(([k, v]) => v === name)
+    if (entry) {
+        return Number(entry[0]) as Team
     }
 
-    const getStatus = (status: string): GameStatus => {
-        if (!status) return GameStatus.DEFAULT
-        switch(status.toLowerCase()) {
-            case 'soon': return GameStatus.SOON
-            case 'ongoing': return GameStatus.ONGOING
-            case 'finished': return GameStatus.FINISHED
-            case 'cancelled': return GameStatus.CANCELLED
-            default: return GameStatus.DEFAULT
-        }
+    return Team.DEFAULT
+}
+
+const getStatus = (status: string): GameStatus => {
+    if (!status) return GameStatus.DEFAULT
+    switch(status.toLowerCase()) {
+        case 'soon': return GameStatus.SOON
+        case 'ongoing': return GameStatus.ONGOING
+        case 'finished': return GameStatus.FINISHED
+        case 'cancelled': return GameStatus.CANCELLED
+        default: return GameStatus.DEFAULT
     }
+}
 </script>

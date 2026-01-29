@@ -26,7 +26,9 @@ export const GameStatusColor: Record<GameStatus, string> = {
 }
 
 export interface GameData<PairType = ScorePair> {
+  id?: number,
   sport?: Sport,
+  name?: string,
   game_status?: GameStatus,
   team_left?: Team,
   team_right?: Team,
@@ -55,7 +57,9 @@ export enum Sport {
   VOLLEYBALL = "volleyball",
 }
 
-export const SportsIcons: Record<Sport, string> = {
+export type SportKey = keyof typeof Sport
+
+export const SportIcon: Record<Sport, string> = {
   [Sport.DEFAULT]: "i-material-symbols:question-mark-rounded",
   [Sport.BADMINTON]: "i-material-symbols:badminton",
   [Sport.BASKETBALL]: "i-material-symbols:sports-basketball",
@@ -74,21 +78,47 @@ export const SportsIcons: Record<Sport, string> = {
   [Sport.VOLLEYBALL]: "i-material-symbols:sports-volleyball",
 }
 
-export const SportsNames: Record<Sport, string> = {
+export const SportColor: Record<Sport, string> = {
+  [Sport.DEFAULT]: "#000000",
+  [Sport.BADMINTON]: "#3E7B7D",
+  [Sport.BASKETBALL]: "#C9663E",
+  [Sport.CHESS]: "#333333",
+  [Sport.E_GAMES]: "#4A5700",
+  [Sport.FOOTBALL]: "#435B3B",
+  [Sport.LARONG_PINOY]: "#B33939",
+  [Sport.LAWN_TENNIS]: "#889E48",
+  [Sport.PICKLEBALL]: "#FF00A0",
+  [Sport.SOFTBALL]: "#B3CF19",
+  [Sport.SPIKEBALL]: "#7E638E",
+  [Sport.SWIMMING]: "#4682B4",
+  [Sport.TABLE_TENNIS]: "#C9522E",
+  [Sport.TRACK_AND_FIELD]: "#D98800",
+  [Sport.ULTIMATE_FRISBEE]: "#5B859E",
+  [Sport.VOLLEYBALL]: "#D4AF37",
+}
+
+export const SportName: Record<Sport, string> = {
   [Sport.DEFAULT]: "Loading...",
-  [Sport.BADMINTON]: "BADMINTON",
-  [Sport.BASKETBALL]: "BASKETBALL",
-  [Sport.CHESS]: "CHESS",
+  [Sport.BADMINTON]: "Badminton",
+  [Sport.BASKETBALL]: "Basketball",
+  [Sport.CHESS]: "Chess",
   [Sport.E_GAMES]: "E-Games",
-  [Sport.FOOTBALL]: "FOOTBALL",
+  [Sport.FOOTBALL]: "Football",
   [Sport.LARONG_PINOY]: "Larong Pinoy",
   [Sport.LAWN_TENNIS]: "Lawn Tennis",
-  [Sport.PICKLEBALL]: "PICKLEBALL",
-  [Sport.SOFTBALL]: "SOFTBALL",
-  [Sport.SPIKEBALL]: "SPIKEBALL",
-  [Sport.SWIMMING]: "SWIMMING",
-  [Sport.TABLE_TENNIS]: "TABLE TENNIS",
-  [Sport.TRACK_AND_FIELD]: "TRACK AND FIELD",
-  [Sport.ULTIMATE_FRISBEE]: "ULTIMATE FRISBEE",
-  [Sport.VOLLEYBALL]: "VOLLEYBALL",
+  [Sport.PICKLEBALL]: "Pickleball",
+  [Sport.SOFTBALL]: "Softball",
+  [Sport.SPIKEBALL]: "Spikeball",
+  [Sport.SWIMMING]: "Swimming",
+  [Sport.TABLE_TENNIS]: "Table Tennis",
+  [Sport.TRACK_AND_FIELD]: "Track and Field",
+  [Sport.ULTIMATE_FRISBEE]: "Ultimate Frisbee",
+  [Sport.VOLLEYBALL]: "Volleyball",
+}
+
+export const resolveSportType = (type_str: string) => {
+  const sportType = Object.keys(Sport).includes(type_str.toUpperCase())?
+        Sport[type_str as SportKey] :
+        null
+    return sportType
 }
