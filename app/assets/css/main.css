@@ -32,7 +32,20 @@
   --color-white-900: #FFFFFF;
   --color-white-950: #FFFFFF;
 
+  --color-black-50: #000000;
+  --color-black-100: #000000;
+  --color-black-200: #000000;
+  --color-black-300: #000000;
+  --color-black-400: #000000;
+  --color-black-500: #000000;
+  --color-black-600: #000000;
+  --color-black-700: #000000;
+  --color-black-800: #000000;
+  --color-black-900: #000000;
+  --color-black-950: #000000;
   
+  --color-placeholder: #854462;
+  --color-main-color: #D46A83;
 
   --color-card-default: #4A4A4A;
   --color-card-cancelled: #B91C1C;

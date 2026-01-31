@@ -7,10 +7,11 @@
       }"
       :ui="{
         root: 'rounded-xl flex flex-col',
-        header: 'bg-[var(--card-state-color)] py-2 md:text-2xl',
+        header: 'bg-main-color py-2 md:text-2xl',
+        //'bg-[var(--card-state-color)] py-2 md:text-2xl',
         body: 'bg-yellow-50 text-black p-1 md:p-4 flex-1'
       }"
-      class="my-4 ring-2 ring-(--card-state-color) md:flex-1 md:min-w-lg swaspect-2/1"
+      class="my-4 ring-2 ring-main-color md:flex-1 md:min-w-lg swaspect-2/1"
     >
         <template #header>
             <div class="flex justify-between items-center text-white">
@@ -18,7 +19,14 @@
                     <UIcon :name="SportIcon[(game_data.sport as Sport) ?? Sport.DEFAULT]" />
                     <span class="mx-2"> {{ SportName[(game_data.sport as Sport) ?? Sport.DEFAULT] }} </span>
                 </span>
-                <span class="h2"> {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }} </span>
+                <span class="h2 flex gap-2 items-center">
+                  {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }}
+                  <span 
+                    class="w-6 h-6 rounded-full border-2 border-white mr-2"
+                    :style="{ backgroundColor: 'var(--card-state-color)' }"
+                  >
+                  </span>
+                </span>
             </div>
         </template>
 
