@@ -37,6 +37,7 @@ import Swimming from '~/components/sportscards/swimming.vue';
 import TableTennis from '~/components/sportscards/table_tennis.vue';
 import TrackAndField from '~/components/sportscards/track_and_field.vue';
 import Volleyball from '~/components/sportscards/volleyball.vue';
+import EGames from '~/components/sportscards/e_games.vue';
 import Default from '~/components/sportscards/base_score_card_template.vue';
 
 const SportComponent: Record<Sport, Component> = {
@@ -56,6 +57,12 @@ const SportComponent: Record<Sport, Component> = {
   [Sport.TRACK_AND_FIELD]: TrackAndField,
   [Sport.ULTIMATE_FRISBEE]: Frisbee,
   [Sport.VOLLEYBALL]: Volleyball,
+
+  //E-Games
+  [Sport.COD]: EGames,
+  [Sport.DOTA]: EGames,
+  [Sport.ML]: EGames,
+  [Sport.VALORANT]: EGames,
 }
 
 let games = ref<GameData[]>([
@@ -208,15 +215,45 @@ let games = ref<GameData[]>([
     game_status: GameStatus.SOON
   },
   
-  // {
-  //   team_left: Team.MSCM,
-  //   team_right: Team.NRSG,
-  //   left_score: 0,
-  //   right_score: 0, 
-  //   set_scores: [[1,1], [1,1], [1,1]],
-  //   sport: Sport.BASKETBALL,
-  // },
+  {
+    team_left: Team.DVNTY,
+    team_right: Team.DVNTY,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.COD,
+    game_status: GameStatus.ONGOING,
+  },
   
+  {
+    team_left: Team.CCS,
+    team_right: Team.CCS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.ML,
+    game_status: GameStatus.SOON,
+  },
+  
+  {
+    team_left: Team.COA,
+    team_right: Team.COA,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.DOTA,
+    game_status: GameStatus.CANCELLED,
+  },
+  
+  {
+    team_left: Team.SHS,
+    team_right: Team.SHS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.VALORANT,
+    game_status: GameStatus.FINISHED,
+  },
 ]);
 </script>
 

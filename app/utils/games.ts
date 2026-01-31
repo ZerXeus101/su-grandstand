@@ -18,11 +18,11 @@ export const GameStatusText: Record<GameStatus, string> = {
 }
 
 export const GameStatusColor: Record<GameStatus, string> = {
-  [GameStatus.DEFAULT]: '--color-card-default',
-  [GameStatus.CANCELLED]: '--color-card-cancelled',
-  [GameStatus.FINISHED]: '--color-card-finished',
-  [GameStatus.ONGOING]: '--color-card-ongoing',
-  [GameStatus.SOON]: '--color-card-soon',   
+  [GameStatus.DEFAULT]: 'bg-status-default',
+  [GameStatus.CANCELLED]: 'bg-status-cancelled',
+  [GameStatus.FINISHED]: 'bg-status-finished',
+  [GameStatus.ONGOING]: 'bg-status-ongoing',
+  [GameStatus.SOON]: 'bg-status-soon',
 }
 
 export interface GameData<PairType = ScorePair> {
@@ -39,22 +39,28 @@ export interface GameData<PairType = ScorePair> {
 }
 
 export enum Sport {
-  DEFAULT = "default",
-  BADMINTON = "badminton",
-  BASKETBALL = "basketball",
-  CHESS = "chess",
-  E_GAMES = "e_games",
-  FOOTBALL = "football",
-  LARONG_PINOY = "larong_pinoy",
-  LAWN_TENNIS = "lawn_tennis",
-  PICKLEBALL = "pickleball",
-  SOFTBALL = "softball",
-  SPIKEBALL = "spikeball",
-  SWIMMING = "swimming",
-  TABLE_TENNIS = "table_tennis",
-  TRACK_AND_FIELD = "track_and_field",
-  ULTIMATE_FRISBEE = "ultimate_frisbee",
-  VOLLEYBALL = "volleyball",
+  DEFAULT = "DEFAULT",
+  BADMINTON = "BADMINTON",
+  BASKETBALL = "BASKETBALL",
+  CHESS = "CHESS",
+  E_GAMES = "E_GAMES",
+  FOOTBALL = "FOOTBALL",
+  LARONG_PINOY = "LARONG_PINOY",
+  LAWN_TENNIS = "LAWN_TENNIS",
+  PICKLEBALL = "PICKLEBALL",
+  SOFTBALL = "SOFTBALL",
+  SPIKEBALL = "SPIKEBALL",
+  SWIMMING = "SWIMMING",
+  TABLE_TENNIS = "TABLE_TENNIS",
+  TRACK_AND_FIELD = "TRACK_AND_FIELD",
+  ULTIMATE_FRISBEE = "ULTIMATE_FRISBEE",
+  VOLLEYBALL = "VOLLEYBALL",
+
+  //E-Games
+  COD = "COD",
+  DOTA = "DOTA",
+  ML = "ML",
+  VALORANT = "VALORANT",
 }
 
 export type SportKey = keyof typeof Sport
@@ -76,6 +82,12 @@ export const SportIcon: Record<Sport, string> = {
   [Sport.TRACK_AND_FIELD]: "i-material-symbols:sprint-rounded",
   [Sport.ULTIMATE_FRISBEE]: "i-material-symbols:orbit-outline-rounded",
   [Sport.VOLLEYBALL]: "i-material-symbols:sports-volleyball",
+
+  //E-Games
+  [Sport.COD]: 'simple-icons:counterstrike',
+  [Sport.DOTA]: 'simple-icons:dota2',
+  [Sport.ML]: 'simple-icons:leagueoflegends',
+  [Sport.VALORANT]: 'simple-icons:valorant',
 }
 
 export const SportColor: Record<Sport, string> = {
@@ -95,6 +107,12 @@ export const SportColor: Record<Sport, string> = {
   [Sport.TRACK_AND_FIELD]: "#D98800",
   [Sport.ULTIMATE_FRISBEE]: "#5B859E",
   [Sport.VOLLEYBALL]: "#D4AF37",
+
+  //E-Games
+  [Sport.COD]: '#4A5700',
+  [Sport.DOTA]: '#BF2E1A',
+  [Sport.ML]: '#000B82',
+  [Sport.VALORANT]: '#6D5EAC',
 }
 
 export const SportName: Record<Sport, string> = {
@@ -114,11 +132,17 @@ export const SportName: Record<Sport, string> = {
   [Sport.TRACK_AND_FIELD]: "Track and Field",
   [Sport.ULTIMATE_FRISBEE]: "Ultimate Frisbee",
   [Sport.VOLLEYBALL]: "Volleyball",
+
+  //E-Games
+  [Sport.COD]: 'CoD (Mobile)',
+  [Sport.DOTA]: 'DOTA',
+  [Sport.ML]: 'Mobile Legends',
+  [Sport.VALORANT]: 'Valorant',
 }
 
 export const resolveSportType = (type_str: string) => {
   const sportType = Object.keys(Sport).includes(type_str.toUpperCase())?
-        Sport[type_str as SportKey] :
-        null
-    return sportType
+                      Sport[type_str as SportKey] :
+                      null
+  return sportType
 }

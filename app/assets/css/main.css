@@ -32,11 +32,9 @@
   --color-white-900: #FFFFFF;
   --color-white-950: #FFFFFF;
 
-  
-
-  --color-card-default: #4A4A4A;
-  --color-card-cancelled: #B91C1C;
-  --color-card-finished: #15803D;
-  --color-card-ongoing: #EAB308;
-  --color-card-soon: #1E40AF;
+  --color-status-default: #4A4A4A;
+  --color-status-cancelled: #B91C1C;
+  --color-status-finished: #15803D;
+  --color-status-ongoing: #EAB308;
+  --color-status-soon: #1E40AF;
 }

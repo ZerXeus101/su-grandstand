@@ -98,7 +98,7 @@ import { resolveSportType } from '~/utils/games'
     //Temporary band-aid
     const timeSlotToMilitaryTime = (hour_str: string) => {
       const raw_hour = parseInt(hour_str.substring(0,2))
-      const hour = raw_hour + (hour_str.includes("PM") ? 12 : 0)
+      const hour = raw_hour + (hour_str.includes("PM") && raw_hour != 12 ? 12 : 0)
       return hour
     }
   </script>

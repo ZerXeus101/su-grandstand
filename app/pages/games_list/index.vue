@@ -44,6 +44,7 @@ import TableTennis from '~/components/sportscards/table_tennis.vue';
 import TrackAndField from '~/components/sportscards/track_and_field.vue';
 import Volleyball from '~/components/sportscards/volleyball.vue';
 import Default from '~/components/sportscards/base_score_card_template.vue';
+import EGames from '~/components/sportscards/e_games.vue';
 import { resolveSportType } from '~/utils/games';
 import type { Tables } from '~/types/database.types'
 
@@ -64,6 +65,12 @@ const SportComponent: Record<Sport, Component> = {
   [Sport.TRACK_AND_FIELD]: TrackAndField,
   [Sport.ULTIMATE_FRISBEE]: Frisbee,
   [Sport.VOLLEYBALL]: Volleyball,
+
+  //E-Games
+  [Sport.COD]: EGames,
+  [Sport.DOTA]: EGames,
+  [Sport.ML]: EGames,
+  [Sport.VALORANT]: EGames,
 }
 
 const sidebarRef = ref()
@@ -94,11 +101,17 @@ const hour = computed(() => {
 //TODO: pass an hour parameter for it to work
 const { data: games, pending } = await useAsyncData(
     `games-${SportName[sportType.value]}-${date.value}`,
-    () => useGamesBySport(SportName[sportType.value].toUpperCase(), date.value as number, hour.value as number)
+    () => {
+        console.log(SportName[sportType.value].toUpperCase())
+        return useGamesBySport(Sport[sportType.value], date.value as number, hour.value as number);
+    }
 )
+
 const formattedGames = computed(() => {
     const gamesList = games.value as any[] | null
-    if (!gamesList) return []
+    if (!gamesList) {
+        return [];
+    }
     
     return gamesList.map((game) => {
         
@@ -123,17 +136,21 @@ const formattedGames = computed(() => {
                 else if (s[1] > s[0]) rightWins++
             }
         })
-        return {
+
+        let data: GameData = {
             id: game.id,
-            sport: SportName[sportType.value].toUpperCase() as Sport, // Assuming DB sport matches Sport enum or close enough
+            sport: resolveSportType(SportName[sportType.value].toUpperCase()) as Sport, // Assuming DB sport matches Sport enum or close enough
             game_status: getStatus(game.status),
             team_left: getTeam(teamLeftName),
             team_right: getTeam(teamRightName),
             left_score: leftWins,
             right_score: rightWins,
             set_scores: setScores,
-            start_date: game.start_date
+            start_date: game.start_date,
+            name: game.name,
         }
+
+        return data;
     })
 })
 
