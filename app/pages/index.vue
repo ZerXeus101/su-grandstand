@@ -1,6 +1,6 @@
 <template>
   <div class="bg-[#F7EDE3] min-h-screen font-mono flex flex-col">
-    <Sidebar ref="sidebarRef" />
+    <!--Sidebar ref="sidebarRef" /-->
     <Header />
     <div class="text-black overflow-y-auto flex-1">
       <div class="date-selector bg-[#D46A83] flex rounded-md mx-8 my-2 font-bold ml-24">
