@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-[#F7EDE3] h-screen font-jetbrains-mono flex flex-col">
+    <div class="bg-[#F7EDE3] h-screen font-google-sans-flex flex flex-col">
         <Sidebar ref="sidebarRef" />
         <Header />
         <div class="p-4 overflow-y-scroll text-black md:flex md:flex-wrap md:gap-4 md:items-start">

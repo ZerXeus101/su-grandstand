@@ -12,8 +12,10 @@
               class="h-full aspect-square bg-contain bg-no-repeat bg-center"
               :style="{backgroundImage: `url(${TeamLogo[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT]})`}"
             />
-            <div class="flex items-center pl-2 text-sm md:text-base">
-              {{ TeamNames[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT] }}
+            <div class="w-full flex flex-col justify-center items-center">
+              <span class="leading-none text-base md:text-2xl">{{ TeamNames[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT] }}</span>
+              <span class="leading-none text-sm md:text-xl text-zinc-600">{{ TeamMascots[game_data.set_scores?.[0]?.[0] ?? Team.DEFAULT] }}</span>
+              
             </div>
           </div>
 

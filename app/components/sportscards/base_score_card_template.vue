@@ -12,7 +12,7 @@
       <div class="flex justify-between items-center text-white">
         <span class="flex items-center">
           <UIcon :name="SportIcon[(game_data.sport as Sport) ?? Sport.DEFAULT]" />
-          <span class="mx-2"> {{ game_data.name ?? SportName[(game_data.sport as Sport) ?? Sport.DEFAULT] }} </span>
+          <span class="flex items-center text-base mx-2"> {{ game_data.name ?? SportName[(game_data.sport as Sport) ?? Sport.DEFAULT] }} </span>
         </span>
         <span class="flex items-center">
           <span class="h2 mx-2"> {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }} </span>
@@ -21,14 +21,14 @@
       </div>
     </template>
 
-    <div id="content" class="flex h-full justify-between overflow-hidden">
+    <div id="content" class="flex h-full justify-between">
       <div class="flex flex-1 flex-col justify-center items-center h-auto" v-if="!unique_content">
         <div
           class="my-2 aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
           :style="{backgroundImage: `url(${TeamLogo[props.game_data.team_left ?? Team.DEFAULT]})`}"
         />
         <div class="text-lg font-bold text-center md:text-2xl leading-none">{{ TeamNames[game_data.team_left ?? Team.DEFAULT] }}</div>
-        <div class="text-sm text-center leading-none md:text-xl">{{ TeamMascots[game_data.team_left ?? Team.DEFAULT] }}</div>
+        <div class="text-sm text-center leading-none text-zinc-600 md:text-xl">{{ TeamMascots[game_data.team_left ?? Team.DEFAULT] }}</div>
       </div>
 
       <div class="flex w-1/4 h-auto flex-col items-center" :class="[{ ['justify-center']: !game_data.set_scores}, { ['grow']: unique_content}]" >
@@ -54,11 +54,11 @@
 
       <div class="flex flex-1 flex-col justify-center items-center" v-if="!unique_content">
         <div
-          class="my-2 aspect-square w-6/10 bg-contain bg-no-repeat bg-center"
+          class="my-2 aspect-square w-6/10 bg-contain bg-no-repeat bg-center scale-x-[-1]"
           :style="{backgroundImage: `url(${TeamLogo[game_data.team_right ?? Team.DEFAULT]})`}"
         />
         <div class="text-lg font-bold text-center md:text-2xl leading-none">{{ TeamNames[game_data.team_right ?? Team.DEFAULT] }}</div>
-        <div class="text-sm text-center leading-none md:text-2xl">{{ TeamMascots[game_data.team_right ?? Team.DEFAULT] }}</div>
+        <div class="text-sm text-center leading-none text-zinc-600 md:text-2xl">{{ TeamMascots[game_data.team_right ?? Team.DEFAULT] }}</div>
       </div>
     </div>
   </UCard>
