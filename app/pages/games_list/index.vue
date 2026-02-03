@@ -3,7 +3,7 @@
     <Sidebar ref="sidebarRef" />
     <Header />
     <h1 class="text-3xl font-bold m-2 capitalize text-center">{{ SportName[sportType] }} Games</h1>
-    <div class="p-2 overflow-y-scroll text-black md:flex md:flex-wrap md:gap-4 md:items-start">
+    <div class="p-2 overflow-y-auto text-black md:flex md:flex-wrap md:gap-4 md:items-start">
       <div v-if="pending" class="flex justify-center mt-10">
         <p>Loading games...</p>
       </div>
@@ -48,7 +48,7 @@ import Volleyball from '~/components/sportscards/volleyball.vue';
 import Default from '~/components/sportscards/base_score_card_template.vue';
 import EGames from '~/components/sportscards/e_games.vue';
 
-import { resolveSportType, type GameData } from '~/utils/games';
+import { resolveSportType, type GameData, type ScorePair } from '~/utils/games';
 import type { Tables } from '~/types/database.types';
 
 const SportComponent: Record<Sport, Component> = {
@@ -132,7 +132,7 @@ const formattedGames = computed(() => {
     const setScores: [number, number][] = []
 
     sets.forEach((set: any) => {
-      const s = set.scores || [0, 0]
+      const s = set.set_scores || [0, 0]
       setScores.push([s[0], s[1]])
       if (set.is_completed) {
         if (s[0] > s[1]) leftWins++
