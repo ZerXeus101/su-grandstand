@@ -51,8 +51,6 @@ import EGames from '~/components/sportscards/e_games.vue';
 import { resolveSportType, type GameData } from '~/utils/games';
 import type { Tables } from '~/types/database.types';
 
-import LazyEditorModal from '~/components/ui/editor_modal.vue';
-
 const SportComponent: Record<Sport, Component> = {
   [Sport.DEFAULT]: Default,
   [Sport.BADMINTON]: Badminton,
@@ -183,28 +181,5 @@ const getStatus = (status: string): GameStatus => {
     case 'cancelled': return GameStatus.CANCELLED
     default: return GameStatus.DEFAULT
   }
-}
-
-const overlay = useOverlay()
-const modal = overlay.create(LazyEditorModal)
-const openEditor = async (game_data: GameData) => {
-
-  let authenticated = true; //implement auth please
-  if (authenticated) {
-    const instance = modal.open({
-      game_data: game_data
-    })
-
-    const editData: GameData = await instance.result
-    console.log(editData)
-    // if (editData) {
-    //   console.log(editData);
-    //   // useEditGame(
-    //   //   game
-    //   // )
-    // }
-  }
-
-  
 }
 </script>
