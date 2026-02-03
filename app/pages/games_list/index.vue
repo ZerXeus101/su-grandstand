@@ -15,7 +15,7 @@
       <component
         @click=""
         v-else
-        v-for="game in formattedGames" 
+        v-for="game in reformattedGames" 
         :key="game.id"
         :is="SportComponent[sportType]" 
         :game_data="game"
@@ -48,8 +48,7 @@ import Volleyball from '~/components/sportscards/volleyball.vue';
 import Default from '~/components/sportscards/base_score_card_template.vue';
 import EGames from '~/components/sportscards/e_games.vue';
 
-import { resolveSportType, type GameData, type ScorePair } from '~/utils/games';
-import type { Tables } from '~/types/database.types';
+import { processRequestedGames, resolveKeyFromString} from '~/utils/games';
 
 const SportComponent: Record<Sport, Component> = {
   [Sport.DEFAULT]: Default,
@@ -80,12 +79,13 @@ const sidebarRef = ref()
 const toggleSidebar = () => {
   sidebarRef.value?.toggle()
 }
+
 provide('toggleSidebar', toggleSidebar)
 
 const route = useRoute()
 const sportType = computed(() => {
   const sportParam = route.query.sport as string
-  const sportType = resolveSportType(sportParam) ?? Sport.DEFAULT
+  const sportType = resolveKeyFromString(Sport, sportParam)
   return sportType
 })
 
@@ -101,85 +101,12 @@ const hour = computed(() => {
 
 
 // Fetch games
-//TODO: pass an hour parameter for it to work
 const { data: games, pending } = await useAsyncData(
   `games-${SportName[sportType.value]}-${date.value}`,
   () => {
-    console.log(SportName[sportType.value].toUpperCase())
     return useGamesBySport(Sport[sportType.value], date.value as number, hour.value as number);
   }
 )
 
-const formattedGames = computed(() => {
-  const gamesList = games.value as any[] | null
-  if (!gamesList) {
-    return [];
-  }
-  
-  return gamesList.map((game) => {
-    
-    const sets = game.sets || []
-    // Sort sets by set_number just in case
-    sets.sort((a: any, b: any) => a.set_number - b.set_number)
-
-    const participants = sets.length > 0 ? sets[0].set_participants : []
-    const teamLeftName = participants[0] || 'TBD'
-    const teamRightName = participants[1] || 'TBD'
-
-    // Calculate overall score (sets won)
-    let leftWins = 0
-    let rightWins = 0
-    const setScores: [number, number][] = []
-
-    sets.forEach((set: any) => {
-      const s = set.set_scores || [0, 0]
-      setScores.push([s[0], s[1]])
-      if (set.is_completed) {
-        if (s[0] > s[1]) leftWins++
-        else if (s[1] > s[0]) rightWins++
-      }
-    })
-
-    let data: GameData = {
-      id: game.id,
-      sport: resolveSportType(SportName[sportType.value].toUpperCase()) as Sport, // Assuming DB sport matches Sport enum or close enough
-      game_status: getStatus(game.status),
-      team_left: getTeam(teamLeftName),
-      team_right: getTeam(teamRightName),
-      left_score: leftWins,
-      right_score: rightWins,
-      set_scores: setScores,
-      start_date: game.start_date,
-      name: game.name,
-    }
-
-    return data;
-  })
-})
-
-const getTeam = (name: string): Team => {
-  // Check if name is a key in Team (e.g. "COA")
-  if (name in Team && typeof Team[name as keyof typeof Team] === 'number') {
-    return Team[name as keyof typeof Team]
-  }
-  
-  // Check if name matches a value in TeamNames (e.g. "Aggies Bulls")
-  const entry = Object.entries(TeamNames).find(([k, v]) => v === name)
-  if (entry) {
-    return Number(entry[0]) as Team
-  }
-
-  return Team.DEFAULT
-}
-
-const getStatus = (status: string): GameStatus => {
-  if (!status) return GameStatus.DEFAULT
-  switch(status.toLowerCase()) {
-    case 'soon': return GameStatus.SOON
-    case 'ongoing': return GameStatus.ONGOING
-    case 'finished': return GameStatus.FINISHED
-    case 'cancelled': return GameStatus.CANCELLED
-    default: return GameStatus.DEFAULT
-  }
-}
+const reformattedGames = games.value ? processRequestedGames(games.value, sportType.value) : []
 </script>

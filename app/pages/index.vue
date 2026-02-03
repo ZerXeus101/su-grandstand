@@ -3,7 +3,7 @@
     <!--Sidebar ref="sidebarRef" /-->
     <Header />
     <div class="text-black overflow-y-auto flex-1">
-      <div class="date-selector bg-[#D46A83] flex rounded-md mx-8 my-2 font-bold ml-24">
+      <div class="date-selector bg-main-color flex rounded-md mx-8 my-2 font-bold ml-24">
         <div
           v-for="(day, index) in days"
           :key="day"
@@ -39,7 +39,6 @@
     import { getIntramuralTimestamp } from '~/utils/dates'
     import useGamesByDate from '~/composables/useGamesByDate'
     import type { Tables } from '~/types/database.types'
-import { resolveSportType } from '~/utils/games'
     
     //for sidebar toggle
     const sidebarRef = ref()
@@ -75,7 +74,7 @@ import { resolveSportType } from '~/utils/games'
       games.value.forEach(game => {
         if (!game.start_date || !game.sport) return
         
-        const sport = resolveSportType(game.sport) ?? Sport.DEFAULT
+        const sport = resolveKeyFromString(Sport, game.sport)
         const date = new Date(game.start_date)
         const hour = date.getHours()
         const timeIndex = hour - 7 // 07 AM is index 0

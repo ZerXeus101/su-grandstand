@@ -7,7 +7,7 @@
       <template #right-score> <span class="text-2xl">{{ padded_right_score ?? '?' }}</span> </template>
 
       <template #set-scores>
-        <div v-for="score in props.game_data.set_scores">{{ score[0] }}-{{ score[1] }}</div>
+        <div class="text-slate-600 last:text-yellow-600 last:font-bold" v-for="score in props.game_data.set_scores">{{ score[0] }}-{{ score[1] }}</div>
       </template>
 
     </base_template>

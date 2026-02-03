@@ -6,7 +6,7 @@
       header: 'bg-[#D46A83] py-2 md:text-2xl',
       body: 'bg-yellow-50 text-black p-1 md:p-4 flex-1'
     }"
-    class="my-4 ring-2 ring-[#D46A83] md:flex-1 md:min-w-lg "
+    class="my-4 ring-2 ring-main-color md:flex-1 md:min-w-lg "
   >
     <template #header>
       <div class="flex justify-between items-center text-white">
@@ -45,9 +45,8 @@
             class="w-full px-2"
             v-if="!unique_content"
           />
-          <div class="flex flex-col items-center overflow-y-auto" v-if="!unique_content">
+          <div class="flex flex-col items-center overflow-y-auto text-xl md:text-2xl" v-if="!unique_content">
             <slot name="set-scores"/>
-            <span>- - -</span>
           </div>
         </div>
       </div>

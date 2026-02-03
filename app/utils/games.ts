@@ -1,7 +1,7 @@
 export type ScorePair = [number, number]
 export type RankPair = [Team, number]
 
-export const enum GameStatus {
+export enum GameStatus {
   DEFAULT,
   CANCELLED,
   FINISHED,
@@ -140,9 +140,61 @@ export const SportName: Record<Sport, string> = {
   [Sport.VALORANT]: 'Valorant',
 }
 
-export const resolveSportType = (type_str: string) => {
-  const sportType = Object.keys(Sport).includes(type_str.toUpperCase())?
-                      Sport[type_str as SportKey] :
-                      null
-  return sportType
+export const resolveKeyFromString = <T extends {DEFAULT: any}> (type_obj: T, key_string: string): T[keyof T] => {
+  return key_string in type_obj && isNaN(Number(key_string))
+    ? type_obj[key_string as keyof T]
+    : type_obj.DEFAULT
 }
+
+import type { Database } from '~/types/database.types';
+
+type ReceivedGameData = Database['public']['Functions']['get_games_by_sport']['Returns'];
+type SetData = Database['public']['Functions']['get_sets']['Returns'];
+export const processRequestedGames = (data: ReceivedGameData, sportType: Sport): GameData[] => {
+
+  const gamesList = data as ReceivedGameData | null
+  if (!gamesList) {
+    return [];
+  }
+  
+  return gamesList.map((game) => {
+    const sets = game.sets as SetData || []
+    // Sort sets by set_number just in case
+    sets.sort((a: any, b: any) => a.set_number - b.set_number)
+
+    const participants = sets.length > 0 && sets[0]?.set_participants ? sets[0].set_participants : []
+    const teamLeftName = participants[0] || 'TBD'
+    const teamRightName = participants[1] || 'TBD'
+
+    // Calculate overall score (sets won)
+    let leftWins = 0
+    let rightWins = 0
+    const setScores: [number, number][] = []
+
+    sets.forEach((set: any) => {
+      const s = set.set_scores || [0, 0]
+      setScores.push([s[0], s[1]])
+      if (set.is_completed) {
+        if (s[0] > s[1]) leftWins++
+        else if (s[1] > s[0]) rightWins++
+      }
+    })
+
+    const data: GameData = {
+      id: game.id,
+      sport: sportType, // Assuming DB sport matches Sport enum or close enough
+      game_status: resolveKeyFromString(GameStatus, game.status),
+      team_left: resolveKeyFromString(Team, teamLeftName),
+      team_right: resolveKeyFromString(Team, teamRightName),
+      left_score: leftWins,
+      right_score: rightWins,
+      set_scores: setScores,
+      start_date: game.start_date,
+      name: game.name,
+    }
+    console.log(data);
+    return data;
+  })
+
+}
+
