@@ -2,11 +2,11 @@ export type ScorePair = [number, number]
 export type RankPair = [Team, number]
 
 export enum GameStatus {
-  DEFAULT,
-  CANCELLED,
-  FINISHED,
-  ONGOING,
-  SOON,   
+  DEFAULT = "DEFAULT",
+  CANCELLED = "CANCELLED",
+  FINISHED = "FINISHED",
+  ONGOING = "ONGOING",
+  SOON = "SOON",   
 }
 
 export const GameStatusText: Record<GameStatus, string> = {

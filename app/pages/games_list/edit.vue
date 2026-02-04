@@ -1,19 +1,19 @@
 <template>
-  <div class="bg-[#2A2433] h-screen font-google-sans-flex flex flex-col">
+  <div class="bg-[#2A2433] h-screen font-jetbrains-mono flex flex-col">
     <Sidebar ref="sidebarRef" />
     <Header />
-    <h1 class="text-3xl font-bold m-2 capitalize text-center">{{ SportName[sportType] }} Games</h1>
-    <div class="p-2 overflow-y-auto text-black md:flex md:flex-wrap md:gap-4 md:items-start">
-      <div v-if="pending" class="flex justify-center mt-10">
+    <h1 class="text-white font-bold m-2 capitalize text-center text-xl md:text-4xl">[EDIT MODE] - CLICK TO EDIT GAME</h1>
+    <div class="p-2 overflow-y-auto text-black flex justify-center flex-wrap md:gap-4 md:items-start">
+      <div v-if="pending && games === undefined" class="mt-10">
         <p>Loading games...</p>
       </div>
       
-      <div v-else-if="!games || games.length === 0" class="flex justify-center mt-10">
+      <div v-else-if="!games || games.length === 0" class="mt-10 md:text-2xl">
         <p>No games found for this date.</p>
       </div>
 
       <component
-        @click=""
+        @click="openEditor(game, SportComponent[sportType])"
         v-else
         v-for="game in reformattedGames" 
         :key="game.id"
@@ -49,6 +49,7 @@ import Default from '~/components/sportscards/base_score_card_template.vue';
 import EGames from '~/components/sportscards/e_games.vue';
 
 import { processRequestedGames, resolveKeyFromString} from '~/utils/games';
+import LazyEditorModal from '~/components/ui/editor_modal.vue';
 
 const SportComponent: Record<Sport, Component> = {
   [Sport.DEFAULT]: Default,
@@ -109,4 +110,31 @@ const { data: games, pending } = await useAsyncData(
 )
 
 const reformattedGames = games.value ? processRequestedGames(games.value, sportType.value) : []
+
+const overlay = useOverlay()
+const modal = overlay.create(LazyEditorModal)
+const openEditor = async (game_data: GameData, component_object: Component) => {
+
+  let authenticated = true; //implement auth please
+  
+  if (authenticated) {
+    console.log('opening editor')
+    const instance = modal.open({
+      game_data: game_data,
+      component_object: component_object,
+    })
+
+    console.log('opened editor?')
+    const editData: GameData = await instance.result
+    console.log(editData)
+    // if (editData) {
+    //   console.log(editData);
+    //   // useEditGame(
+    //   //   game
+    //   // )
+    // }
+  }
+
+  
+}
 </script>

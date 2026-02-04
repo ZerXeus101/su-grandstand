@@ -3,12 +3,12 @@
     <Sidebar ref="sidebarRef" />
     <Header />
     <h1 class="text-3xl font-bold m-2 capitalize text-center">{{ SportName[sportType] }} Games</h1>
-    <div class="p-2 overflow-y-auto text-black md:flex md:flex-wrap md:gap-4 md:items-start">
-      <div v-if="pending" class="flex justify-center mt-10">
+    <div class="p-2 overflow-y-auto text-black flex justify-center flex-wrap md:gap-4 md:items-start">
+      <div v-if="pending && games === undefined" class="mt-10">
         <p>Loading games...</p>
       </div>
       
-      <div v-else-if="!games || games.length === 0" class="flex justify-center mt-10">
+      <div v-else-if="!games || games.length === 0" class="mt-10 md:text-2xl">
         <p>No games found for this date.</p>
       </div>
 
@@ -99,14 +99,44 @@ const hour = computed(() => {
   return hourParam ? parseInt(hourParam) : NaN
 })
 
+const fetchGames = async () =>{
+  const { data, pending, error, refresh } = await useAsyncData(
+    `games-${SportName[sportType.value]}-${date.value}`,
+    () => {
+      return useGamesBySport(Sport[sportType.value], date.value as number, hour.value as number);
+    }
+  )
+  return { data, pending, error, refresh }
+}
 
-// Fetch games
-const { data: games, pending } = await useAsyncData(
-  `games-${SportName[sportType.value]}-${date.value}`,
-  () => {
-    return useGamesBySport(Sport[sportType.value], date.value as number, hour.value as number);
+let dummy: GameData = {
+    team_left: Team.SHS,
+    team_right: Team.SHS,
+    left_score: 0,
+    right_score: 0, 
+    set_scores: [[1,1], [1,1], [1,1]],
+    sport: Sport.VALORANT,
+    game_status: GameStatus.FINISHED,
   }
-)
 
-const reformattedGames = games.value ? processRequestedGames(games.value, sportType.value) : []
+const { data: games, pending, error, refresh: refreshData } = await fetchGames()
+const reformattedGames = ref<GameData[]>(games.value ? processRequestedGames(games.value, sportType.value) : [dummy])
+
+const refreshInterval = 10000
+let intervalId: number | undefined;
+onMounted(() => {
+  intervalId = window.setInterval(async () => {
+    console.log('refetching:', intervalId)
+    refreshData()
+    reformattedGames.value = games.value ? processRequestedGames(games.value, sportType.value) : []
+  }, refreshInterval)
+})
+
+onBeforeUnmount(() => {
+  console.log('clearing the interval id:', intervalId)
+  if (intervalId) {
+    clearInterval(intervalId);
+  }
+});
+
 </script>

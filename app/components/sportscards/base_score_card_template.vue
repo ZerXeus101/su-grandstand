@@ -6,7 +6,7 @@
       header: 'bg-[#D46A83] py-2 md:text-2xl',
       body: 'bg-yellow-50 text-black p-1 md:p-4 flex-1'
     }"
-    class="my-4 ring-2 ring-main-color md:flex-1 md:min-w-lg "
+    class="my-4 ring-2 ring-main-color w-lg "
   >
     <template #header>
       <div class="flex justify-between items-center text-white">
