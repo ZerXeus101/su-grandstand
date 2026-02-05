@@ -17,7 +17,7 @@
                     placeholder="Enter your email"
                     class="w-full"
                     variant="none"
-                    :ui="{base: 'bg-[#D46A83] placeholder:text-white'}"
+                    :ui="{base: 'bg-main-color placeholder:text-white'}"
                     color="primary"
                 >
                     <template v-if="state.email?.length" #trailing>
@@ -25,7 +25,7 @@
                             variant="link"
                             size="sm"
                             icon="i-lucide-circle-x"
-                            :ui="{base:'bg-[#D46A83] text-white'}"
+                            :ui="{base:'bg-main-color text-white'}"
                             aria-label="Clear input"
                             @click="state.email = ''"
                         />
@@ -41,7 +41,7 @@
                     v-model="state.password"
                     placeholder="Enter your password"
                     :type="show ? 'text' : 'password'"
-                    :ui="{base: 'bg-[#D46A83] placeholder:text-white', trailing: 'pe-1'}"
+                    :ui="{base: 'bg-main-color placeholder:text-white', trailing: 'pe-1'}"
                     class="w-full"
                     variant="none"
                 >
@@ -59,7 +59,7 @@
                 </UInput>
             </UFormField>
             
-            <UButton type="submit" :ui="{base:'bg-[#D46A83] text-white'}" variant="link">Login</UButton>
+            <UButton type="submit" :ui="{base:'bg-main-color text-white'}" variant="link">Login</UButton>
         </UForm>
     </div>
 </template>

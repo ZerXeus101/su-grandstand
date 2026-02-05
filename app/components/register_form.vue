@@ -17,7 +17,7 @@
                     placeholder="Enter your email"
                     class="w-full"
                     variant="none"
-                    :ui="{base: 'bg-[#D46A83] placeholder:text-white'}"
+                    :ui="{base: 'bg-main-color placeholder:text-white'}"
                     color="primary"
                 >
                     <template v-if="state.email?.length" #trailing>
@@ -25,7 +25,7 @@
                             variant="link"
                             size="sm"
                             icon="i-lucide-circle-x"
-                            :ui="{base:'bg-[#D46A83] text-white'}"
+                            :ui="{base:'bg-main-color text-white'}"
                             aria-label="Clear input"
                             @click="state.email = ''"
                         />
@@ -43,7 +43,7 @@
                     :type="show ? 'text' : 'password'"
                     :aria-invalid="score < 4"
                     aria-describedby="password-strength"
-                    :ui="{base: 'bg-[#D46A83] placeholder:text-white', trailing: 'pe-1'}"
+                    :ui="{base: 'bg-main-color placeholder:text-white', trailing: 'pe-1'}"
                     class="w-full"
                     variant="none"
                     :color="color"
@@ -71,7 +71,7 @@
                     v-model="state.passwordConfirm"
                     placeholder="Confirm your password"
                     :type="showConfirm ? 'text' : 'password'"
-                    :ui="{base: 'bg-[#D46A83] placeholder:text-white', trailing: 'pe-1'}"
+                    :ui="{base: 'bg-main-color placeholder:text-white', trailing: 'pe-1'}"
                     class="w-full"
                     variant="none"
                 >
@@ -95,7 +95,7 @@
                 :model-value="score"
                 :max="4"
                 size="sm"
-                class="border-3 border-[#D46A83] rounded-full"
+                class="border-3 border-main-color rounded-full"
             />
             <p id="password-strength" class="text-sm font-medium">
                 {{ text }}. Must contain:
@@ -117,7 +117,7 @@
                     </span>
                 </li>
             </ul>
-            <UButton type="submit" :ui="{base:'bg-[#D46A83] text-white'}" variant="link">Register</UButton>
+            <UButton type="submit" :ui="{base:'bg-main-color text-white'}" variant="link">Register</UButton>
         </UForm>
     </div>
 </template>
