@@ -4,8 +4,7 @@
     <Header />
     <div class="text-black overflow-y-auto">
       <div class="
-        bg-[#A0425C]
-        text-white
+        bg-[#F7EDE3]
         flex 
         rounded-md
         mx-8 my-2
@@ -18,7 +17,7 @@
           :key="day"
           @click="selectedDay = index"
           class="flex-1 text-center p-1 cursor-pointer rounded-md transition-all"
-          :class="selectedDay === index ? 'bg-main-color shadow-lg' : 'hover:bg-[#C25A73]'"
+          :class="selectedDay === index ? 'bg-main-color shadow-lg' : 'hover:bg-[#e37b93]'"
         >
           {{ day }}
         </div>
