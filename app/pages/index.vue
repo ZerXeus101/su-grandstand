@@ -1,24 +1,43 @@
 <template>
-  <div class="bg-[#F7EDE3] min-h-screen font-mono flex flex-col">
+  <div class="bg-[#F7EDE3] min-h-screen font-mono flex flex-col flex-wrap">
     <!--Sidebar ref="sidebarRef" /-->
     <Header />
-    <div class="text-black overflow-y-auto flex-1">
-      <div class="date-selector bg-main-color flex rounded-md mx-8 my-2 font-bold ml-24">
+    <div class="text-black overflow-y-auto">
+      <div class="
+        bg-[#A0425C]
+        text-white
+        flex 
+        rounded-md
+        mx-8 my-2
+        font-bold
+        w-2/3 md:w-1/2 lg:w-1/2
+        justify-self-center
+      ">
         <div
           v-for="(day, index) in days"
           :key="day"
           @click="selectedDay = index"
           class="flex-1 text-center p-1 cursor-pointer rounded-md transition-all"
-          :class="selectedDay === index ? 'bg-[#A0425C] text-white shadow-lg' : 'hover:bg-[#C25A73]'"
+          :class="selectedDay === index ? 'bg-main-color shadow-lg' : 'hover:bg-[#C25A73]'"
         >
           {{ day }}
         </div>
       </div>
       <div class="flex m-4">
-        <div class="date-list flex flex-col flex-1">
-          <div v-for="time in timeSlots" :key="time" class="date-line flex flex-row">
-            <p class="border-r-2 pr-2 w-15 py-2 text-right">{{ time }}</p>
-            <div class="sports-listed border-y border-dotted flex-1 p-2 align-left flex flex-wrap">
+        <div class="date-list flex flex-col flex-1 gap-1">
+          <div v-for="time in timeSlots" :key="time" class="date-line flex justify-center">
+            <!--time-->
+            <p class=" pr-2 w-15 py-2 text-right font-bold self-center">{{ time }}</p>
+            <!--sports-->
+            <div class="
+              border-l-2
+              border-y
+              p-2 
+              align-left 
+              flex flex-wrap
+              h-17
+              w-9/10 md:w-2/3 lg:w-3/4
+            ">
               <NuxtLink v-for="sport in getSportsForTimeSlot(time)" :key="sport" :to="{path:'/games_list', query: { sport: sport.toUpperCase(), date: selectedDay, hour: timeSlotToMilitaryTime(time)}}" >
                 <div class="m-1 w-10 h-10 flex items-center justify-center rounded-md" :style="{ backgroundColor: SportColor[sport] }">
                   <UIcon :name="SportIcon[sport]" class="h-8 w-8 text-white"/>
