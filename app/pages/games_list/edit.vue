@@ -13,7 +13,7 @@
       </div>
 
       <component
-        @click="openEditor(game, SportComponent[sportType])"
+        @click="openEditor(game, markRaw(SportComponent[sportType]))"
         v-else
         v-for="game in reformattedGames" 
         :key="game.id"
@@ -120,6 +120,8 @@ const openEditor = async (game_data: GameData, component_object: Component) => {
   if (authenticated) {
     console.log('opening editor')
     const instance = modal.open({
+      hour: hour.value,
+      start_date: date.value,
       game_data: game_data,
       component_object: component_object,
     })

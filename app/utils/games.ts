@@ -34,7 +34,7 @@ export interface GameData<PairType = ScorePair> {
   team_right?: Team,
   left_score?: number,
   right_score?: number,
-  set_scores?: Array<PairType>,
+  set_scores?: PairType[],
   start_date?: string,
 }
 

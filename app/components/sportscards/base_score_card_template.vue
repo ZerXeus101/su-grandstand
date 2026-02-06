@@ -10,9 +10,9 @@
   >
     <template #header>
       <div class="flex justify-between items-center text-white">
-        <span class="flex items-center">
+        <span class="flex flex-1 min-w-0 items-center">
           <UIcon :name="SportIcon[(game_data.sport as Sport) ?? Sport.DEFAULT]" />
-          <span class="flex items-center text-base mx-2"> {{ game_data.name ?? SportName[(game_data.sport as Sport) ?? Sport.DEFAULT] }} </span>
+          <span class="text-base mx-2 w-full overflow-hidden text-ellipsis"> {{ game_data.name ?? SportName[(game_data.sport as Sport) ?? Sport.DEFAULT] }} </span>
         </span>
         <span class="flex items-center">
           <span class="h2 mx-2"> {{ GameStatusText[game_data.game_status ?? GameStatus.DEFAULT] }} </span>
