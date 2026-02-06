@@ -187,10 +187,37 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      delete_set: { Args: { selected_set_id: number }; Returns: undefined }
+      delete_set: {
+        Args: { selected_set_id: number }
+        Returns: {
+          game_id: number | null
+          id: number
+          is_completed: boolean | null
+          set_number: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "GAME_SET"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       edit_game_status: {
-        Args: { editor_id: number; game_id: number; new_status: string }
-        Returns: undefined
+        Args: { game_id: number; new_status: string }
+        Returns: {
+          id: number
+          name: string
+          sport: string | null
+          start_date: string | null
+          status: string | null
+          winning_sets_needed: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "GAME"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       fn_add_game: {
         Args: {
@@ -313,13 +340,19 @@ export type Database = {
         }[]
       }
       set_score: {
-        Args: {
-          editor_id: number
-          new_score: number
-          scorer: string
-          selected_set_id: number
+        Args: { new_score: number; scorer: string; selected_set_id: number }
+        Returns: {
+          college_name: string | null
+          id: number
+          score: number
+          set_id: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "SET_SCORE"
+          isOneToOne: false
+          isSetofReturn: true
         }
-        Returns: undefined
       }
     }
     Enums: {
