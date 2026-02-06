@@ -6,14 +6,13 @@
  * @param {number} editor_id
  * @returns {number} game_id
  */
-export default async function (game_id: number, status: string, editor_id: number) {
+export default async function (game_id: number, status: string) {
   try {
     const response = await $fetch<number>('/api/puts/edit_game_status', {
       method: 'post',
       body: {
         game_id,
         status,
-        editor_id
       }
     })
     return response

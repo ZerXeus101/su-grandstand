@@ -7,7 +7,7 @@
  * @param {number} editor_id
  * @returns {number} set_id
  */
-export default async function (set_id: number, scorer: string, new_score: number, editor_id: number) {
+export default async function (set_id: number, scorer: string, new_score: number) {
   try {
     const response = await $fetch<number>('/api/puts/set_score', {
       method: 'post',
@@ -15,7 +15,6 @@ export default async function (set_id: number, scorer: string, new_score: number
         set_id,
         scorer,
         new_score,
-        editor_id
       }
     })
     return response

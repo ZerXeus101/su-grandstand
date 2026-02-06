@@ -1,5 +1,5 @@
 import { serverSupabaseClient } from '#supabase/server'
-import type { Database } from '~~/app/types/database.types'
+import type { Database, Tables } from '~~/app/types/database.types'
 import type { PostgrestError } from '@supabase/supabase-js'
 
 export default defineEventHandler(async (event) => {
@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     set_id: number
   } = await readBody(event);
   const response: {
-    data: undefined | null,
+    data: Tables<'GAME_SET'>[] | null,
     error: PostgrestError | null
   } = await supabase.rpc('delete_set', {
     selected_set_id: body.set_id
@@ -19,5 +19,5 @@ export default defineEventHandler(async (event) => {
       statusMessage: 'Failed to delete set',
     })
   }
-  return body.set_id
+  return response
 })
