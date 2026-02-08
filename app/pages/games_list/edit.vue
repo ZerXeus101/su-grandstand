@@ -109,7 +109,7 @@ const hour = computed(() => {
 
 
 // Fetch games
-const { data: games, pending } = await useAsyncData(
+const { data: games, pending, refresh } = await useAsyncData(
   `games-edit-${sportType.value}-${date.value}`,
   () => useGamesBySport(Sport[sportType.value], date.value as number, hour.value as number)
 )
@@ -137,6 +137,7 @@ const openEditor = async (game_data: GameData<ScorePair | RankPair>, component_o
     const editData: GameData = await instance.result
     if (editData) {
       console.log('Update game with:', editData)
+      refresh()
     }
   }
 }

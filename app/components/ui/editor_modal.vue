@@ -83,7 +83,7 @@
                 <span class="text-center">Set {{ index+1 }}</span>
               </div>
               <div class="flex flex-col justify-center items-center flex-1 px-2" :class="{ 'me-7': index == 0 }">
-                <USelectMenu class="flex-1 mx-1" v-model="set_score[0]" :items="Object.values(TeamNames).slice(1)" @change="console.log(editData.set_scores[index]![0])"
+                <USelectMenu class="flex-1 mx-1" v-model="set_score[0]" :items="Object.values(TeamNames).slice(1)"
                   :ui="{
                     label: 'bg-green-200 text-black',
                     leading: 'bg-purple-200',
@@ -121,11 +121,10 @@
               />
               <USelectMenu class="flex-1 mx-1" v-model="editData.team_left" :items="Object.values(TeamNames).slice(1)"
               :ui="{
-                // focusScope: '![&_input]:font-bold',
                 label: 'bg-green-200 text-black',
-                viewport: 'bg-black/20 text-white haeii',
+                viewport: 'bg-black/20 text-white',
                 content: 'bg-black/60 ring-0 text-white',
-                base: 'text-black bg-black/10 ring-0 w-full hwloo',
+                base: 'text-black bg-black/10 ring-0 w-full',
                 item: 'text-white',
                 empty: 'text-white',
               }"
@@ -136,7 +135,7 @@
                 class="my-2 aspect-square w-8/10 bg-contain bg-no-repeat bg-center scale-x-[-1]"
                 :style="{backgroundImage: `url(${TeamLogo[editData.team_right ?? Team.DEFAULT]})`}"
               />
-              <USelectMenu class="flex-1 mx-1" v-model="editData.team_right" :items="Object.values(TeamNames).slice(1)" @change="console.log(editData.team_right)"
+              <USelectMenu class="flex-1 mx-1" v-model="editData.team_right" :items="Object.values(TeamNames).slice(1)"
               :ui="{
                 label: 'bg-green-200 text-black',
                 leading: 'bg-purple-200',
@@ -190,11 +189,13 @@
           color="neutral"
           variant="ghost"
           class="text-white/60 hover:text-white hover:bg-white/10"
+          @click="emits('close')"
         />
         <UButton
           label="Save Changes"
           class="bg-white text-placeholder hover:bg-white/90 font-bold px-6"
-          @click="submitEdittedData(editData)"
+          :loading="isSubmitting"
+          @click="submitEdittedData()"
         />
       </div>
     </template>
@@ -202,22 +203,28 @@
 </template>
 
 <script setup lang="ts">
-import Badminton from '~/components/sportscards/badminton.vue';
-import Basketball from '~/components/sportscards/basketball.vue';
-import Chess from '~/components/sportscards/chess.vue';
-import Football from '~/components/sportscards/football.vue';
-import Frisbee from '~/components/sportscards/frisbee.vue';
-import LarongPinoy from '~/components/sportscards/larong_pinoy.vue';
-import LawnTennis from '~/components/sportscards/lawn_tennis.vue';
-import Pickleball from '~/components/sportscards/pickleball.vue';
-import Softball from '~/components/sportscards/softball.vue';
-import Spikeball from '~/components/sportscards/spikeball.vue';
-import Swimming from '~/components/sportscards/swimming.vue';
-import TableTennis from '~/components/sportscards/table_tennis.vue';
-import TrackAndField from '~/components/sportscards/track_and_field.vue';
-import Volleyball from '~/components/sportscards/volleyball.vue';
-import Default from '~/components/sportscards/base_score_card_template.vue';
-import EGames from '~/components/sportscards/e_games.vue';
+import { ref, computed } from 'vue'
+import { Sport, SportName, GameStatusText, isScorePairArray, isRankPairArray, RankedGames, toRankPair, toScorePair } from '~/utils/games'
+import type { GameData, ScorePair, RankPair } from '~/utils/games'
+import { Team, TeamNames, TeamLogo } from '~/utils/teams'
+import type { Database } from '~/types/database.types'
+
+import Badminton from '~/components/sportscards/badminton.vue'
+import Basketball from '~/components/sportscards/basketball.vue'
+import Chess from '~/components/sportscards/chess.vue'
+import Football from '~/components/sportscards/football.vue'
+import Frisbee from '~/components/sportscards/frisbee.vue'
+import LarongPinoy from '~/components/sportscards/larong_pinoy.vue'
+import LawnTennis from '~/components/sportscards/lawn_tennis.vue'
+import Pickleball from '~/components/sportscards/pickleball.vue'
+import Softball from '~/components/sportscards/softball.vue'
+import Spikeball from '~/components/sportscards/spikeball.vue'
+import Swimming from '~/components/sportscards/swimming.vue'
+import TableTennis from '~/components/sportscards/table_tennis.vue'
+import TrackAndField from '~/components/sportscards/track_and_field.vue'
+import Volleyball from '~/components/sportscards/volleyball.vue'
+import Default from '~/components/sportscards/base_score_card_template.vue'
+import EGames from '~/components/sportscards/e_games.vue'
 
 const SportComponent: Record<Sport, any> = {
   [Sport.DEFAULT]: Default,
@@ -236,44 +243,41 @@ const SportComponent: Record<Sport, any> = {
   [Sport.TRACK_AND_FIELD]: TrackAndField,
   [Sport.ULTIMATE_FRISBEE]: Frisbee,
   [Sport.VOLLEYBALL]: Volleyball,
-
-  //E-Games
   [Sport.COD]: EGames,
   [Sport.DOTA]: EGames,
   [Sport.ML]: EGames,
   [Sport.VALORANT]: EGames,
 }
 
-import { ref } from 'vue'
-import { SportName, GameStatusText, isScorePairArray, isRankPairArray } from '~/utils/games'
-import type { GameData, ScorePair } from '~/utils/games'
-import type { Database } from '~/types/database.types';
-import Index from '~/pages/index.vue';
-
 interface Props {
-  hour: number,
+  hour: number
   start_date: number
-  game_data: GameData<ScorePair | RankPair>,
+  game_data: GameData<ScorePair | RankPair>
 }
 
 interface Emits {
-  output: [GameData],
+  (e: 'output', value: GameData<ScorePair | RankPair>): void
+  (e: 'close'): void
 }
 
 const props = defineProps<Props>()
 const emits = defineEmits<Emits>()
 
-const MAX_NAME_LENGTH = 50;
-let editData = ref<GameData<ScorePair | RankPair>>({...props.game_data})
+const MAX_NAME_LENGTH = 50
+const isSubmitting = ref(false)
+// Deep copy to prevent mutating parent state immediately
+const editData = ref<GameData<ScorePair | RankPair>>(JSON.parse(JSON.stringify(props.game_data)))
 
-const addSet = (newCustomScore?: ScorePair) => {
-  const newScore: ScorePair = [0,0]
-  editData.value.set_scores?.push(newCustomScore ?? newScore)
+const addSet = () => {
+  if (isScorePairArray(editData.value.set_scores)) {
+    editData.value.set_scores.push([0, 0])
+  }
 }
 
-const addRank = (newCustomRank?: RankPair) => {
-  const newScore: RankPair = [Team.COA,0]
-  editData.value.set_scores?.push(newCustomRank ?? newScore)
+const addRank = () => {
+  if (isRankPairArray(editData.value.set_scores)) {
+    editData.value.set_scores.push([Team.COA, 0])
+  }
 }
 
 const removeSet = (index: number) => {
@@ -281,9 +285,9 @@ const removeSet = (index: number) => {
 }
 
 const sportItems = computed(() => 
-  Object.entries(SportName).splice(1).map(([key, value]) => ({
-    label: value,  // The display text (your value)
-    id: key        // The key you want to store
+  Object.entries(SportName).slice(1).map(([key, value]) => ({
+    label: value,
+    id: key as Sport
   }))
 )
 
@@ -294,123 +298,91 @@ const swapElements = <T>(arr: T[], index1: number, index2: number): void => {
 const onChangeSportType = () => {
   if (RankedGames.includes(editData.value.sport!)) {
     editData.value = toRankPair(editData.value as GameData<ScorePair>)
-  }
-
-  else {
+  } else {
     editData.value = toScorePair(editData.value as GameData<RankPair>)
   }
 }
 
-type SetData = Database['public']['Functions']['get_sets']['Returns'];
-type ReceivedNewGameData = Database['public']['Functions']['fn_add_game']['Returns'];
+type SetData = Database['public']['Functions']['get_sets']['Returns'][number];
 
-const submitEdittedData = async (editData: GameData<ScorePair | RankPair>) => {
-
-  
-
-  console.log('a', !RankedGames.includes(editData.sport!))
-  
-  // Get Set Data
-  const { data: received_sets_data } = await useAsyncData(
-    `sets-${SportName[editData.sport!]}-${editData.start_date!}`,
-    () => {
-      console.log("getting original set data")
-      return useSets(props.game_data.id!);
-    }
-  )
-
-  const sets_data: SetData = received_sets_data.value as SetData || []
-  sets_data.sort((a: any, b: any) => a.set_number - b.set_number)
-  
-  // re-add game with changed sport if changed
-  if (props.game_data.sport! != editData.sport!) {
-    console.log('changed sport, re-adding...')
-    // useDeleteGame(editData.id!)
-    const { data: new_game_data } = await useAsyncData(
-      `newgame-${SportName[editData.sport!]}-${editData.start_date!}`,
-      () => {
-        return useAddGame(editData.name!, editData.sport!, editData.start_date, 3);
-      }
-    )
-    const newGameData = new_game_data.value as ReceivedNewGameData 
-    editData.id = newGameData.id
-    console.log("new game id:", newGameData.id)
-  } 
-
-  else {
-    console.log("pushing normal edits")
-    // Push Standard Games Edits (UNCHECKED)
-    const editGameResponse = await useEditGame(editData.id!, editData.name!, editData.sport!, editData.start_date!, editData.game_status!);
+const submitEdittedData = async () => {
+  const data = editData.value
+  if (!data.id) {
+    console.error('Game ID is missing')
+    return
   }
 
-  // zip rank pairings
-  if (isRankPairArray(editData.set_scores!)) {
-    console.log("sport", editData.sport, "is ranked")
-    let participants: Array<Team> = []
-    let scores: Array<number> = []
-    editData.set_scores.map((pair) =>{
-      participants.push(pair[0])
-      scores.push(pair[1])
-    })
-    console.log("submitting rankings", participants, "with ranks", scores)
-    // delete first set just to make sure and add new one
-    // useDeleteSet(sets_data[0]!.id);
-    // useAddSet(editData.id!, 1, participants, scores)
-  }
+  isSubmitting.value = true
+  try {
+    // 1. Update basic game information - Convert status to lowercase for DB enum
+    const editRes = await useEditGame(
+      data.id, 
+      data.name, 
+      data.sport, 
+      data.start_date, 
+      data.game_status?.toLowerCase()
+    );
+    
+    if (editRes instanceof Error) throw editRes;
 
-  // make sure VS type set has the correct left and right teams
-  else if (isScorePairArray(editData.set_scores)) {
-    // Rectify Sets
-    console.log('rectifying sets')
-    sets_data.map(
-      (set)=> {
-        if (set.set_participants){
-          const newTeamLeft = set.set_participants[0] != editData.team_left ? editData.team_left : null
-          const newTeamRight = set.set_participants[1] != editData.team_right ? editData.team_right : null
-          console.log('left', newTeamLeft, 'right', newTeamRight, set.set_participants,  props.game_data.team_left!, editData.team_left )
-          if (newTeamLeft || newTeamRight){
-            console.log('re-set: ', set, newTeamLeft, newTeamRight, set.set_scores)
-            // We delete the set and re-add it just to rectify and sync the team names :OOO (my paranoia tells me they will desync, and probably even the scores)
-            // useDeleteSet(set.id);
-            // useAddSet(editData.id!, set.set_number, [newTeamLeft ?? props.game_data.team_left!, newTeamRight ?? props.game_data.team_right!], set.set_scores)
-          }
-        }
+    // 2. Fetch existing sets from DB to synchronize
+    const response = await useSets(data.id)
+    if (response instanceof Error) throw response;
+    
+    const existingSets = (Array.isArray(response) ? response : []) as SetData[]
+    existingSets.sort((a, b) => (a.set_number ?? 0) - (b.set_number ?? 0))
+
+    if (isRankPairArray(data.set_scores)) {
+      // Ranked Games logic...
+      for (const set of existingSets) {
+        await useDeleteSet(set.id)
       }
-    )
-    // Standard Score Submission
-    editData.set_scores?.map(
-      (pair: ScorePair, index: number) => {
+      
+      const participants = data.set_scores.map(pair => pair[0])
+      const scores = data.set_scores.map(pair => pair[1])
+      await useAddSet(data.id, 1, participants, scores)
+    } 
+    else if (isScorePairArray(data.set_scores)) {
+      // Versus Games
+      const newScores = data.set_scores
+      const teamLeft = data.team_left!
+      const teamRight = data.team_right!
 
-        // change existing set score
-        if (sets_data && index < sets_data.length && sets_data[index]) {
-          console.log('existing set id:', )
-          const current_existing_set = sets_data[index]
-          if (current_existing_set.set_scores[0]){ //if left score exists
-            console.log("editting left score", current_existing_set.id, editData.team_left!, pair[0])
-            // useEditScore(current_existing_set.id, editData.team_left!, pair[0])
-          }
-          if (current_existing_set.set_scores[1]){ //if right score exists
-            console.log("editting right score", current_existing_set.id, editData.team_right!, pair[1])
-            // useEditScore(current_existing_set.id, editData.team_right!, pair[1])
-          }
+      const maxLength = Math.max(newScores.length, existingSets.length)
+      
+      for (let i = 0; i < maxLength; i++) {
+        const newScore = newScores[i]
+        const existingSet = existingSets[i]
+
+        if (newScore && existingSet) {
+          const participants = existingSet.set_participants || []
+          const teamsMatch = participants.includes(teamLeft) && participants.includes(teamRight)
           
-        }
-        else if (sets_data && index > sets_data.length) {
-          console.log("adding new set ")
-          // useAddSet(editData.id!, index+1, [editData.team_left!, editData.team_right!], pair)
-        }
-
-        console.log('finish if', index, '<', editData.set_scores!.length-1, index < editData.set_scores!.length-1)
-        if (index < editData.set_scores!.length-1) {
-          console.log("finishing set", index+1)
-          // useFinishSet(index+1)
+          if (teamsMatch) {
+            await useEditScore(existingSet.id, teamLeft, newScore[0])
+            await useEditScore(existingSet.id, teamRight, newScore[1])
+          } else {
+            await useDeleteSet(existingSet.id)
+            await useAddSet(data.id, i + 1, [teamLeft, teamRight], newScore)
+          }
+        } 
+        else if (newScore && !existingSet) {
+          await useAddSet(data.id, i + 1, [teamLeft, teamRight], newScore)
+        } 
+        else if (!newScore && existingSet) {
+          await useDeleteSet(existingSet.id)
         }
       }
-    )
-  }
-  // console.log('edit response:', editGameResponse);
-}
+    }
 
+    emits('output', data)
+    emits('close')
+  } catch (error) {
+    console.error('Failed to save game data:', error)
+  } finally {
+    isSubmitting.value = false
+  }
+}
 </script>
 
 <style scoped>

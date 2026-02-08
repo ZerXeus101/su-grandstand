@@ -146,10 +146,33 @@ export const SportName: Record<Sport, string> = {
   [Sport.VALORANT]: 'Valorant',
 }
 
-export const resolveKeyFromString = <T extends {DEFAULT: any}> (type_obj: T, key_string: string): T[keyof T] => {
-  return key_string in type_obj && isNaN(Number(key_string))
-    ? type_obj[key_string as keyof T]
-    : type_obj.DEFAULT
+export const resolveKeyFromString = <T extends { DEFAULT: any }> (type_obj: T, key_string: string): T[keyof T] => {
+  if (!key_string) return type_obj.DEFAULT
+
+  // 1. Direct match (case-sensitive key)
+  if (key_string in type_obj && isNaN(Number(key_string))) {
+    return type_obj[key_string as keyof T]
+  }
+
+  // 2. Case-insensitive key match
+  const upperKey = key_string.toUpperCase()
+  if (upperKey in type_obj && isNaN(Number(upperKey))) {
+    return type_obj[upperKey as keyof T]
+  }
+
+  // 3. Value match (for string enums)
+  const values = Object.values(type_obj)
+  if (values.includes(key_string)) {
+    return key_string as unknown as T[keyof T]
+  }
+
+  // 4. Case-insensitive value match
+  const match = values.find(v => typeof v === 'string' && v.toUpperCase() === upperKey)
+  if (match) {
+    return match as unknown as T[keyof T]
+  }
+
+  return type_obj.DEFAULT
 }
 
 import type { Database } from '~/types/database.types';

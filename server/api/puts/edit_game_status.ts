@@ -1,9 +1,9 @@
-import { serverSupabaseClient } from '#supabase/server'
+import { serverSupabaseServiceRole } from '#supabase/server'
 import type { Database, Tables } from '~~/app/types/database.types'
 import type { PostgrestError } from '@supabase/supabase-js'
 
 export default defineEventHandler(async (event) => {
-  const supabase = await serverSupabaseClient<Database>(event);
+  const supabase = await serverSupabaseServiceRole<Database>(event);
   const body: {
     game_id: number,
     status: string,
@@ -18,8 +18,8 @@ export default defineEventHandler(async (event) => {
   if (response.error) {
     throw createError({
       statusCode: 500,
-      statusMessage: 'Failed to edit game status',
+      statusMessage: `Failed to edit game status: ${response.error.message}`,
     })
   }
-  return response
+  return response.data
 })

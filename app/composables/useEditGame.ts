@@ -5,7 +5,7 @@ export default async function (game_id: number, name?: string, sport?: string, s
     const response = await $fetch<Tables<'GAME'>>('/api/puts/fn_edit_game', {
       method: 'post',
       body: {
-        game_id,
+        game_id: Number(game_id),
         name,
         sport,
         start_date,
