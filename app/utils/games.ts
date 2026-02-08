@@ -115,6 +115,12 @@ export const SportColor: Record<Sport, string> = {
   [Sport.VALORANT]: '#6D5EAC',
 }
 
+export const RankedGames = [
+  Sport.SWIMMING,
+  Sport.TRACK_AND_FIELD,
+  Sport.LARONG_PINOY,
+]
+
 export const SportName: Record<Sport, string> = {
   [Sport.DEFAULT]: "Loading...",
   [Sport.BADMINTON]: "Badminton",
@@ -150,51 +156,131 @@ import type { Database } from '~/types/database.types';
 
 type ReceivedGameData = Database['public']['Functions']['get_games_by_sport']['Returns'];
 type SetData = Database['public']['Functions']['get_sets']['Returns'];
-export const processRequestedGames = (data: ReceivedGameData, sportType: Sport): GameData[] => {
+
+const processRankGame = (id: number, sport: Sport, status: GameStatus, team_left: Team, team_right: Team, sets: SetData, start_date: string, name: string): GameData<RankPair> => {
+  const setScores: RankPair[] = sets[0]!.set_participants.map(
+    (team, index) => [team, sets[0]?.set_scores[index]] as RankPair
+  ).sort((a: any,b: any) => a[1] - b[1])
+  
+  return {
+    id: id,
+    sport: sport, // Assuming DB sport matches Sport enum or close enough
+    game_status: status,
+    team_left: team_left,
+    team_right: team_right,
+    left_score: 0,
+    right_score: 0,
+    set_scores: setScores,
+    start_date: start_date.toString(),
+    name: name,
+  } as GameData<RankPair>
+}
+
+const processVersusGame = (id: number, sport: Sport, status: GameStatus, team_left: Team, team_right: Team, sets: SetData, start_date: string, name: string): GameData<ScorePair> => {
+  let setScores: ScorePair[] = [];
+  let leftWins = 0;
+  let rightWins = 0;
+
+  sets.forEach((set: any) => {
+    const s = set.set_scores || [0, 0]
+    setScores.push([s[0], s[1]])
+    if (set.is_completed) {
+      if (s[0] > s[1]) leftWins++
+      else if (s[1] > s[0]) rightWins++
+    }
+  })
+
+  return {
+    id: id,
+    sport: sport, // Assuming DB sport matches Sport enum or close enough
+    game_status: status,
+    team_left: team_left,
+    team_right: team_right,
+    left_score: leftWins,
+    right_score: rightWins,
+    set_scores: setScores,
+    start_date: start_date.toString(),
+    name: name,
+  } as GameData<ScorePair>
+}
+
+export const processRequestedGames = (data: ReceivedGameData, sportType: Sport, isRankedGame: boolean): GameData<ScorePair | RankPair>[] => {
 
   const gamesList = data as ReceivedGameData | null
   if (!gamesList) {
     return [];
   }
+
   
-  return gamesList.map((game) => {
+  return gamesList.map(game => {
     const sets = game.sets as SetData || []
     // Sort sets by set_number just in case
     sets.sort((a: any, b: any) => a.set_number - b.set_number)
 
-    const participants = sets.length > 0 && sets[0]?.set_participants ? sets[0].set_participants : []
-    const teamLeftName = participants[0] || 'TBD'
-    const teamRightName = participants[1] || 'TBD'
-
-    // Calculate overall score (sets won)
     let leftWins = 0
     let rightWins = 0
-    const setScores: [number, number][] = []
 
-    sets.forEach((set: any) => {
-      const s = set.set_scores || [0, 0]
-      setScores.push([s[0], s[1]])
-      if (set.is_completed) {
-        if (s[0] > s[1]) leftWins++
-        else if (s[1] > s[0]) rightWins++
-      }
-    })
+    const participants = sets.length > 0 && sets[0]?.set_participants ? sets[0].set_participants : []
+    const teamLeftName = participants[0] ?? Team.DEFAULT
+    const teamRightName = participants[1] ?? Team.DEFAULT
+    
+    const gameStatus = resolveKeyFromString(GameStatus, game.status)
+    const teamLeft = resolveKeyFromString(Team, teamLeftName)
+    const teamRight = resolveKeyFromString(Team, teamRightName)
+    const startDate = game.start_date
 
-    const data: GameData = {
-      id: game.id,
-      sport: sportType, // Assuming DB sport matches Sport enum or close enough
-      game_status: resolveKeyFromString(GameStatus, game.status),
-      team_left: resolveKeyFromString(Team, teamLeftName),
-      team_right: resolveKeyFromString(Team, teamRightName),
-      left_score: leftWins,
-      right_score: rightWins,
-      set_scores: setScores,
-      start_date: game.start_date,
-      name: game.name,
+    if (isRankedGame) {
+      return processRankGame(game.id, sportType, gameStatus, teamLeft, teamRight, sets, startDate, game.name)
     }
-    console.log(data);
-    return data;
-  })
 
+    else {
+      return processVersusGame(game.id, sportType, gameStatus, teamLeft, teamRight, sets, startDate, game.name)
+    }
+  })
+}
+
+export const isRankPairArray = (
+  arr: (ScorePair | RankPair)[] | undefined
+): arr is RankPair[] => {
+  if (!arr || arr.length === 0) return false;
+  const first = arr[0];
+  return typeof first![0] !== "number"; // Team is not a number
+}
+
+export const isScorePairArray = (
+  arr: (ScorePair | RankPair)[] | undefined
+): arr is ScorePair[] => {
+  if (!arr || arr.length === 0) return false;
+  return typeof arr[0]![0] === "number";
+}
+
+export const toRankPair = (data: GameData<ScorePair>): GameData<RankPair> => {
+  return {
+    id: data.id,
+    sport: data.sport, // Assuming DB sport matches Sport enum or close enough
+    game_status: data.game_status,
+    team_left: data.team_left,
+    team_right: data.team_right,
+    left_score: data.left_score,
+    right_score: data.left_score,
+    set_scores: [[data.team_left,1], [data.team_right,2]],
+    start_date: data.start_date,
+    name: data.name,
+  } as GameData<RankPair>
+}
+
+export const toScorePair = (data: GameData<RankPair>): GameData<ScorePair> => {
+  return {
+    id: data.id,
+    sport: data.sport, // Assuming DB sport matches Sport enum or close enough
+    game_status: data.game_status,
+    team_left: data.team_left,
+    team_right: data.team_right,
+    left_score: data.left_score,
+    right_score: data.left_score,
+    set_scores: [[0,0]],
+    start_date: data.start_date,
+    name: data.name,
+  } as GameData<ScorePair>
 }
 

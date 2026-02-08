@@ -39,8 +39,8 @@
       </div>
 
       <!-- Body -->
-      <div class="p-6 md:p-8 relative z-10">
-        <div class="flex items-center justify-between gap-4">
+      <div class="p-1 relative z-10">
+        <div class="flex items-center justify-between ">
           <!-- Team Left -->
           <div v-if="!unique_content" class="flex-1 flex flex-col items-center group/team">
             <div class="relative mb-4">
@@ -59,7 +59,7 @@
           </div>
 
           <!-- Score Section -->
-          <div class="flex flex-col items-center px-6 border-x border-gray-50/80">
+          <div v-if="!unique_content" class="flex flex-col items-center md:px-6 border-x border-gray-50/80">
             <div class="flex items-center gap-4 mb-2">
               <span class="text-4xl md:text-5xl font-black text-placeholder tracking-tighter tabular-nums transition-transform duration-700 group-hover:scale-110">
                 <slot name="left-score" />
@@ -93,6 +93,10 @@
               {{ TeamMascots[game_data.team_right ?? Team.DEFAULT] }}
             </p>
           </div>
+          <!-- Custom Content (ex. Rank Type Games and Softball) -->
+          <div v-if="unique_content" class="w-full">
+            <slot name="middle-content" />
+          </div>
         </div>
       </div>
     </div>
@@ -102,10 +106,10 @@
 <script setup lang="ts">
 import { Sport, SportIcon, SportColor, SportName, GameStatus, GameStatusText, GameStatusColor } from '~/utils/games';
 import { Team, TeamNames, TeamMascots, TeamLogo } from '~/utils/teams';
-import type { GameData } from '~/utils/games';
+import type { GameData, RankPair, ScorePair } from '~/utils/games';
 
 interface Props {
-    game_data: GameData,
+    game_data: GameData<ScorePair | RankPair>,
     unique_content?: boolean
 }
 

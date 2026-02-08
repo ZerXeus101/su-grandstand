@@ -63,7 +63,7 @@ import Default from '~/components/sportscards/base_score_card_template.vue';
 import EGames from '~/components/sportscards/e_games.vue';
 
 import { processRequestedGames, resolveKeyFromString, Sport, SportName, SportIcon } from '~/utils/games';
-import type { GameData } from '~/utils/games';
+import type { GameData, ScorePair } from '~/utils/games';
 import LazyEditorModal from '~/components/ui/editor_modal.vue';
 
 const SportComponent: Record<Sport, any> = {
@@ -116,12 +116,14 @@ const { data: games, pending } = await useAsyncData(
 
 const reformattedGames = computed(() => {
   if (!games.value) return []
-  return processRequestedGames(games.value, sportType.value)
+  const temp =  processRequestedGames(games.value, sportType.value, RankedGames.includes(sportType.value))
+  console.log(temp)
+  return temp
 })
 
 const overlay = useOverlay()
 const modal = overlay.create(LazyEditorModal)
-const openEditor = async (game_data: GameData, component_object: any) => {
+const openEditor = async (game_data: GameData<ScorePair | RankPair>, component_object: any) => {
 
   let authenticated = true; //implement auth please
   
@@ -130,7 +132,6 @@ const openEditor = async (game_data: GameData, component_object: any) => {
       hour: hour.value,
       start_date: date.value,
       game_data: game_data,
-      component_object: component_object,
     })
 
     const editData: GameData = await instance.result
